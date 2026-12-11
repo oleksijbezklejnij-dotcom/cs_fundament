@@ -1,0 +1,3878 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS FUNDAMENT — Комп’ютерні науки: фундамент сучасного IT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. СОНЯЧНИЙ, КОНТРАСТНИЙ ТА ФЕЄРИЧНИЙ ДИЗАЙН-КОД
+       ========================================================================== */
+    :root {
+      --bg-page: #f5f8ff;
+      --bg-card: rgba(255, 255, 255, 0.92);
+      --text-main: #090d16;
+      --text-body: #1e293b;
+      --text-muted: #334155;
+
+      --accent-cyan: #00d2ff;
+      --accent-blue: #2563eb;
+      --accent-violet: #7c3aed;
+      --accent-pink: #ff2a85;
+      --accent-emerald: #059669;
+      --accent-amber: #ff9e00;
+
+      --grad-prism: linear-gradient(135deg, #00d2ff 0%, #2563eb 28%, #7c3aed 56%, #ff2a85 82%, #ff9e00 100%);
+      --grad-btn: linear-gradient(135deg, #2563eb 0%, #7c3aed 55%, #db2777 100%);
+
+      --border-light: #cbd5e1;
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 16px 34px -8px rgba(37, 99, 235, 0.16), 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 26px 52px -10px rgba(124, 58, 237, 0.25), 0 8px 20px rgba(15, 23, 42, 0.09);
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #dbeafe 0%, #ede9fe 50%, #fce7f3 100%);
+      color: var(--text-main);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: transparent;
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+      width: 100%;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .ticker-wrap,
+    section,
+    .footer {
+      position: relative;
+      z-index: 2;
+    }
+
+    img, video, canvas, svg {
+      max-width: 100%;
+      display: block;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       2. БАГАТОШАРОВИЙ ФОН + CANVAS 60-120 FPS
+       ========================================================================== */
+    .aurora-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 10% 15%, rgba(0, 210, 255, 0.42) 0%, transparent 45%),
+        radial-gradient(circle at 88% 16%, rgba(124, 58, 237, 0.38) 0%, transparent 48%),
+        radial-gradient(circle at 78% 82%, rgba(255, 42, 133, 0.34) 0%, transparent 46%),
+        radial-gradient(circle at 18% 84%, rgba(16, 185, 129, 0.34) 0%, transparent 48%),
+        linear-gradient(135deg, #dbeafe 0%, #e0e7ff 38%, #fae8ff 72%, #cffafe 100%);
+      animation: auroraShift 10s ease-in-out infinite alternate;
+      transition: background 0.45s ease;
+    }
+
+    .aurora-beams {
+      position: fixed;
+      inset: -35%;
+      z-index: 0;
+      pointer-events: none;
+      background: conic-gradient(
+        from 0deg at 50% 50%,
+        rgba(0, 210, 255, 0.16) 0deg,
+        rgba(124, 58, 237, 0.18) 72deg,
+        rgba(255, 42, 133, 0.16) 144deg,
+        rgba(255, 158, 0, 0.16) 216deg,
+        rgba(16, 185, 129, 0.16) 288deg,
+        rgba(0, 210, 255, 0.16) 360deg
+      );
+      animation: beamsSpin 26s linear infinite;
+    }
+
+    body[data-bg-mode="prism"] .aurora-layer {
+      background:
+        radial-gradient(circle at 16% 18%, rgba(255, 42, 133, 0.46) 0%, transparent 46%),
+        radial-gradient(circle at 84% 22%, rgba(255, 158, 0, 0.44) 0%, transparent 48%),
+        radial-gradient(circle at 72% 82%, rgba(0, 210, 255, 0.42) 0%, transparent 46%),
+        radial-gradient(circle at 22% 80%, rgba(124, 58, 237, 0.42) 0%, transparent 48%),
+        linear-gradient(135deg, #ffedd5 0%, #fce7f3 48%, #dbeafe 100%);
+    }
+
+    body[data-bg-mode="cyber"] .aurora-layer {
+      background:
+        radial-gradient(circle at 14% 16%, rgba(6, 182, 212, 0.46) 0%, transparent 45%),
+        radial-gradient(circle at 86% 20%, rgba(16, 185, 129, 0.42) 0%, transparent 46%),
+        radial-gradient(circle at 50% 86%, rgba(59, 130, 246, 0.40) 0%, transparent 50%),
+        linear-gradient(135deg, #cffafe 0%, #d1fae5 50%, #dbeafe 100%);
+    }
+
+    @keyframes auroraShift {
+      0% { filter: hue-rotate(0deg) saturate(1.15); }
+      100% { filter: hue-rotate(24deg) saturate(1.35); }
+    }
+
+    @keyframes beamsSpin {
+      0% { transform: rotate(0deg) scale(1.06); }
+      100% { transform: rotate(360deg) scale(1.06); }
+    }
+
+    #bg-spectacle {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       3. ПРОГРЕС СКРОЛУ, НАВІГАЦІЯ ТА ПОДВІЙНИЙ TICKER
+       ========================================================================== */
+    .scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: #e2e8f0;
+      z-index: 1600;
+    }
+
+    .scroll-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--grad-prism);
+      transition: width 0.08s linear;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 5px;
+      z-index: 1500;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1.5px solid #cbd5e1;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--grad-prism);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.3);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.15rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-body);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 0.4rem 0.62rem;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      background: #eff6ff;
+      color: var(--accent-blue);
+    }
+
+    .nav-link.active {
+      background: var(--grad-btn);
+      color: #ffffff !important;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.34rem 0.72rem;
+      border-radius: 999px;
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      color: #065f46;
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .pulse-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-emerald);
+      animation: pulseRing 1.5s infinite ease-out;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.7); opacity: 0.95; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+
+    .clock-pill {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-main);
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      padding: 0.34rem 0.65rem;
+      border-radius: 10px;
+    }
+
+    .feeria-btn {
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: none;
+      background: var(--grad-prism);
+      color: #ffffff !important;
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(219, 39, 119, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .feeria-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 10px 22px rgba(219, 39, 119, 0.38);
+    }
+
+    .bg-mode-btn {
+      padding: 0.38rem 0.78rem;
+      border-radius: 999px;
+      border: 1.5px solid #818cf8;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .bg-mode-btn:hover {
+      background: #eff6ff;
+      border-color: var(--accent-blue);
+      transform: translateY(-1px);
+    }
+
+    .burger-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1.5px solid #94a3b8;
+      background: #ffffff;
+      color: var(--text-main);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 0.3rem;
+      padding: 1rem 1.25rem 1.25rem;
+      background: #ffffff;
+      border-top: 1.5px solid #cbd5e1;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    /* Подвійний рухомий рядок (Ticker) */
+    .ticker-wrap {
+      background: linear-gradient(90deg, #eff6ff 0%, #f5f3ff 50%, #fdf2f8 100%);
+      border-bottom: 1.5px solid #cbd5e1;
+      overflow: hidden;
+      padding: 0.42rem 0;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 40s linear infinite;
+    }
+
+    .ticker-track.reverse {
+      animation: tickerScrollRev 46s linear infinite;
+      margin-top: 0.28rem;
+    }
+
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0 1.6rem;
+      font-size: 0.81rem;
+      font-weight: 800;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .ticker-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--accent-violet);
+      border: 1px solid #c4b5fd;
+    }
+
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes tickerScrollRev {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    /* ==========================================================================
+       4. ЗАГАЛЬНІ СЕКЦІЇ, ПРИЗМАТИЧНІ 3D-КАРТКИ ТА КНОПКИ
+       ========================================================================== */
+    .section {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 4.2rem 1.25rem;
+    }
+
+    .section-head {
+      max-width: 860px;
+      margin-bottom: 2.2rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-blue);
+      background: #ffffff;
+      border: 1.5px solid #93c5fd;
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 3.3vw, 2.6rem);
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.65rem;
+    }
+
+    .section-desc {
+      font-size: 1.03rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .prism-card {
+      position: relative;
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 22px;
+      border: 2px solid transparent;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.92)), var(--grad-prism);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      transform-style: preserve-3d;
+    }
+
+    .prism-card:hover {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .plain-box {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      border-radius: 14px;
+      padding: 0.85rem 1.05rem;
+      font-size: 0.93rem;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.7rem 1.2rem;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .btn-primary {
+      background: var(--grad-btn);
+      color: #ffffff !important;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(124, 58, 237, 0.36);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text-main);
+      border-color: #94a3b8;
+    }
+
+    .btn-secondary:hover {
+      background: #eff6ff;
+      border-color: var(--accent-blue);
+      transform: translateY(-2px);
+    }
+
+    .btn-emerald {
+      background: var(--accent-emerald);
+      color: #ffffff !important;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28);
+    }
+
+    .btn-emerald:hover {
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       5. HERO СЕКЦІЯ + АВТОРСТВО ТА КОНТАКТИ
+       ========================================================================== */
+    .hero-grid {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem 3.8rem;
+      display: grid;
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: 2.3rem;
+      align-items: center;
+    }
+
+    .author-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.62rem 1rem;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 2px solid #818cf8;
+      box-shadow: var(--shadow-sm);
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 0.65rem;
+    }
+
+    .contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid #93c5fd;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.25rem;
+    }
+
+    .email-anchor {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--accent-blue);
+      text-decoration: none;
+    }
+
+    .email-anchor:hover {
+      text-decoration: underline;
+    }
+
+    .mini-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.72rem;
+      border-radius: 9px;
+      border: 1.5px solid #93c5fd;
+      background: #eff6ff;
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mini-pill-btn:hover {
+      background: var(--accent-blue);
+      color: #ffffff !important;
+      border-color: var(--accent-blue);
+    }
+
+    .hero-title {
+      font-size: clamp(2.15rem, 4.1vw, 3.35rem);
+      font-weight: 900;
+      line-height: 1.11;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-title span {
+      background: var(--grad-prism);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--text-body);
+      margin-bottom: 1.45rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.65rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+    }
+
+    .stat-tile {
+      padding: 0.85rem 0.5rem;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 1.48rem;
+      font-weight: 900;
+      background: var(--grad-btn);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.15;
+    }
+
+    .stat-name {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* ==========================================================================
+       6. ВІДЕОПЛЕЄРИ (1280x720)
+       ========================================================================== */
+    .video-shell {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 22px;
+      padding: 1rem;
+      border: 2px solid #475569;
+      box-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.36);
+    }
+
+    .video-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-bottom: 0.65rem;
+      margin-bottom: 0.7rem;
+      border-bottom: 1px solid #334155;
+    }
+
+    .win-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .win-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .scene-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .scene-tab {
+      padding: 0.38rem 0.75rem;
+      border-radius: 9px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #f1f5f9;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .scene-tab:hover {
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    .scene-tab.active {
+      background: var(--grad-btn);
+      border-color: #818cf8;
+      color: #ffffff !important;
+    }
+
+    .video-viewport {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #020617;
+      border: 1.5px solid #334155;
+      aspect-ratio: 16 / 9;
+    }
+
+    .video-viewport video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+      padding: 0.6rem 0.8rem;
+      background: #1e293b;
+      border-radius: 13px;
+      border: 1px solid #334155;
+    }
+
+    .v-ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.44rem 0.88rem;
+      border-radius: 9px;
+      border: none;
+      background: var(--accent-blue);
+      color: #ffffff !important;
+      font-size: 0.79rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .v-ctrl-btn.alt {
+      background: #0f172a;
+      border: 1px solid #475569;
+    }
+
+    .v-timeline {
+      flex: 1;
+      min-width: 100px;
+      height: 8px;
+      background: #334155;
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .v-timeline-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #a78bfa, #34d399);
+      transition: width 0.2s linear;
+    }
+
+    .v-clock {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #e2e8f0;
+    }
+
+    .subtitle-card {
+      margin-top: 0.85rem;
+      padding: 0.95rem 1.15rem;
+      border-radius: 14px;
+      background: #ffffff;
+      color: var(--text-main);
+      border: 2px solid #93c5fd;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       7. НАПРЯМИ CS ТА 8 ПРОСТИХ ОСНОВ ІЗ ПРИКЛАДАМИ
+       ========================================================================== */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.65rem;
+    }
+
+    .pill-btn {
+      padding: 0.48rem 0.98rem;
+      border-radius: 999px;
+      border: 1.5px solid #94a3b8;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent-blue);
+      background: #eff6ff;
+    }
+
+    .pill-btn.active {
+      background: var(--grad-btn);
+      color: #ffffff !important;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .item-card {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .tags-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag-chip {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 800;
+      padding: 0.2rem 0.55rem;
+      border-radius: 7px;
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: var(--text-main);
+    }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(540px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .module-card {
+      padding: 1.6rem;
+    }
+
+    .sim-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 1.15rem;
+      margin-top: 0.85rem;
+    }
+
+    .sim-title {
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: var(--text-main);
+      margin-bottom: 0.65rem;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 11px;
+      overflow: hidden;
+      font-size: 0.84rem;
+    }
+
+    .data-table th, .data-table td {
+      padding: 0.5rem 0.7rem;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      color: var(--text-main);
+    }
+
+    .data-table th {
+      background: #eff6ff;
+      font-weight: 900;
+    }
+
+    /* ==========================================================================
+       8. СОРТУВАННЯ БУЛЬБАШКОЮ З ВЛАСНИМИ ЧИСЛАМИ + ПСЕВДОКОД
+       ========================================================================== */
+    .sort-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 1.4rem;
+      align-items: start;
+    }
+
+    .bars-stage {
+      height: 255px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 1.1rem 0.85rem 0.7rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .sort-bar {
+      flex: 1;
+      max-width: 48px;
+      border-radius: 8px 8px 3px 3px;
+      background: var(--accent-blue);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 900;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 5px;
+      transition: height 0.2s ease, background 0.18s ease;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
+    }
+
+    .sort-bar.comparing {
+      background: var(--accent-amber);
+    }
+
+    .sort-bar.swapping {
+      background: #e11d48;
+    }
+
+    .sort-bar.sorted {
+      background: var(--accent-emerald);
+    }
+
+    .pseudocode-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 16px;
+      padding: 1.1rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.7;
+      border: 1.5px solid #334155;
+    }
+
+    .code-line {
+      padding: 0.18rem 0.5rem;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .code-line.active {
+      background: rgba(56, 189, 248, 0.25);
+      color: #ffffff;
+      font-weight: 800;
+      border-left: 3px solid #38bdf8;
+    }
+
+    /* ==========================================================================
+       9. ЛАБОРАТОРІЯ МАСИВІВ, КВІЗ, ТЕРМІНАЛ, ІСТОРІЯ, ДЖЕРЕЛА, ФУТЕР
+       ========================================================================== */
+    .array-stage {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding: 1.15rem;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      min-height: 100px;
+      align-items: center;
+    }
+
+    .arr-box {
+      width: 68px;
+      background: #ffffff;
+      border: 2px solid #818cf8;
+      border-radius: 12px;
+      text-align: center;
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+
+    .arr-box.active {
+      border-color: var(--accent-amber);
+      background: #fffbeb;
+      transform: translateY(-4px);
+    }
+
+    .arr-box.found {
+      border-color: var(--accent-emerald);
+      background: #ecfdf5;
+      transform: scale(1.07);
+    }
+
+    .quiz-wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .quiz-choice {
+      width: 100%;
+      text-align: left;
+      padding: 0.9rem 1.1rem;
+      border-radius: 13px;
+      border: 1.5px solid #94a3b8;
+      background: #ffffff;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all 0.16s ease;
+    }
+
+    .quiz-choice:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+      background: #eff6ff;
+    }
+
+    .quiz-choice.correct {
+      border-color: var(--accent-emerald);
+      background: #ecfdf5;
+      color: #064e3b;
+    }
+
+    .quiz-choice.wrong {
+      border-color: #e11d48;
+      background: #ffe4e6;
+      color: #881337;
+    }
+
+    /* Terminal */
+    .terminal-card {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 22px;
+      border: 2px solid #475569;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .terminal-head {
+      background: #1e293b;
+      padding: 0.8rem 1.2rem;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .terminal-out {
+      height: 255px;
+      overflow-y: auto;
+      padding: 1.15rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      background: #090d16;
+      color: #f8fafc;
+    }
+
+    .terminal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0.75rem 1.15rem;
+      background: #1e293b;
+      border-top: 1px solid #334155;
+    }
+
+    .cmd-chip {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 0.3rem 0.68rem;
+      border-radius: 8px;
+      background: #0f172a;
+      border: 1px solid #38bdf8;
+      color: #7dd3fc !important;
+      cursor: pointer;
+    }
+
+    .cmd-chip:hover {
+      background: #0284c7;
+      color: #ffffff !important;
+    }
+
+    .terminal-form {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.8rem 1.15rem;
+      background: #0f172a;
+      border-top: 1px solid #334155;
+    }
+
+    .terminal-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #ffffff !important;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    /* Footer */
+    .footer {
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 2px solid #cbd5e1;
+      padding: 3rem 1.25rem 2.4rem;
+      margin-top: 2.5rem;
+    }
+
+    .footer-grid {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.8rem 1.25rem;
+      border-radius: 13px;
+      font-size: 0.87rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-lg);
+      border: 1.5px solid #38bdf8;
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 9999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1320px) {
+      .nav-links {
+        display: none;
+      }
+      .burger-btn {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 1120px) {
+      .hero-grid,
+      .sort-layout,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .modules-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .section {
+        padding: 3rem 1rem;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .status-badge {
+        display: none;
+      }
+      .bg-mode-btn {
+        font-size: 0.7rem;
+        padding: 0.34rem 0.6rem;
+      }
+      .module-card,
+      .quiz-wrapper {
+        padding: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body data-bg-mode="rocket">
+  <!-- Багатошаровий живий фон та повноекранний canvas 60-120 FPS -->
+  <div class="aurora-layer" aria-hidden="true"></div>
+  <div class="aurora-beams" aria-hidden="true"></div>
+  <canvas id="bg-spectacle" aria-hidden="true"></canvas>
+
+  <!-- Прогрес-бар скролу -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-fill" id="scrollProgress"></div>
+  </div>
+
+  <!-- Навігаційна панель -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="brand">
+        <div class="brand-badge">&lt;CS/&gt;</div>
+        <span>CS FUNDAMENT</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Головна навігація">
+        <a href="#directions" class="nav-link">Напрями</a>
+        <a href="#fundamentals" class="nav-link">8 основ простими словами</a>
+        <a href="#deep-video" class="nav-link">Відеорозбір</a>
+        <a href="#applications" class="nav-link">Застосування</a>
+        <a href="#algorithms" class="nav-link">Сортування</a>
+        <a href="#array-lab" class="nav-link">Масиви</a>
+        <a href="#quiz" class="nav-link">Квіз</a>
+        <a href="#terminal" class="nav-link">Термінал</a>
+        <a href="#history" class="nav-link">Історія</a>
+        <a href="#sources" class="nav-link">Джерела</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="status-badge">
+          <span class="pulse-dot"></span>
+          <span id="fpsCounter">Онлайн • 120 FPS</span>
+        </div>
+        <div class="clock-pill" id="liveClock">00:00:00</div>
+        <button type="button" class="bg-mode-btn" id="bgModeBtn" title="Змінити режим живого фону">🎨 Фон: 🚀 Космос Ракета</button>
+        <button type="button" class="feeria-btn" id="navFireworksBtn">🚀 Запуск феєрії</button>
+        <button type="button" class="burger-btn" id="burgerBtn" aria-label="Відкрити меню" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Мобільне меню -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#hero" class="nav-link">Головна</a>
+      <a href="#directions" class="nav-link">Інтерактивні напрями CS</a>
+      <a href="#fundamentals" class="nav-link">8 основ простими словами</a>
+      <a href="#deep-video" class="nav-link">Важливий відеорозбір</a>
+      <a href="#applications" class="nav-link">Реальні приклади застосування</a>
+      <a href="#algorithms" class="nav-link">Сортування бульбашкою</a>
+      <a href="#array-lab" class="nav-link">Лабораторія масивів</a>
+      <a href="#quiz" class="nav-link">Квіз на 8 питань</a>
+      <a href="#terminal" class="nav-link">Псевдотермінал CS Shell</a>
+      <a href="#history" class="nav-link">Інтерактивна історія</a>
+      <a href="#sources" class="nav-link">Джерела</a>
+    </div>
+  </header>
+
+  <!-- Подвійний рухомий рядок (Ticker) -->
+  <div class="ticker-wrap" aria-label="Факти комп’ютерних наук">
+    <div class="ticker-track">
+      <div class="ticker-item"><span class="ticker-badge">Швидкий пошук</span> Пошук діленням навпіл знаходить потрібне число серед 1 000 000 елементів всього за 20 кроків</div>
+      <div class="ticker-item"><span class="ticker-badge">0 та 1</span> Будь-яке відео, гра чи фото всередині комп’ютера складається з нулів та одиниць</div>
+      <div class="ticker-item"><span class="ticker-badge">Бази даних</span> Один простий запит миттєво знаходить потрібного користувача серед мільйонів записів</div>
+      <div class="ticker-item"><span class="ticker-badge">Інтернет</span> Повідомлення розбивається на маленькі пакети, які летять по мережі за частки секунди</div>
+      <div class="ticker-item"><span class="ticker-badge">Швидкий пошук</span> Пошук діленням навпіл знаходить потрібне число серед 1 000 000 елементів всього за 20 кроків</div>
+      <div class="ticker-item"><span class="ticker-badge">0 та 1</span> Будь-яке відео, гра чи фото всередині комп’ютера складається з нулів та одиниць</div>
+      <div class="ticker-item"><span class="ticker-badge">Бази даних</span> Один простий запит миттєво знаходить потрібного користувача серед мільйонів записів</div>
+      <div class="ticker-item"><span class="ticker-badge">Інтернет</span> Повідомлення розбивається на маленькі пакети, які летять по мережі за частки секунди</div>
+    </div>
+    <div class="ticker-track reverse">
+      <div class="ticker-item"><span class="ticker-badge">Стек і Черга</span> Стек працює як стопка тарілок, а черга — як звичайна черга у кав’ярні</div>
+      <div class="ticker-item"><span class="ticker-badge">Перевірка даних</span> Програма покроково перевіряє кожен символ пароля, перш ніж пустити в акаунт</div>
+      <div class="ticker-item"><span class="ticker-badge">IP-адреса</span> Унікальна цифрова адреса, за якою сайт знає, куди надіслати відповідь</div>
+      <div class="ticker-item"><span class="ticker-badge">Багатозадачність</span> Процесор дуже швидко перемикається між програмами, тому музика й браузер працюють разом</div>
+      <div class="ticker-item"><span class="ticker-badge">Стек і Черга</span> Стек працює як стопка тарілок, а черга — як звичайна черга у кав’ярні</div>
+      <div class="ticker-item"><span class="ticker-badge">Перевірка даних</span> Програма покроково перевіряє кожен символ пароля, перш ніж пустити в акаунт</div>
+      <div class="ticker-item"><span class="ticker-badge">IP-адреса</span> Унікальна цифрова адреса, за якою сайт знає, куди надіслати відповідь</div>
+      <div class="ticker-item"><span class="ticker-badge">Багатозадачність</span> Процесор дуже швидко перемикається між програмами, тому музика й браузер працюють разом</div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       1. HERO СЕКЦІЯ + АВТОРСТВО + ГОЛОВНЕ ВІДЕО (#hero-video)
+       ======================================================================== -->
+  <section id="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="author-badge">
+          <span class="pulse-dot"></span>
+          <span>Виконав: <strong>Олексій Безклейний</strong> • група <strong>1КН-26б</strong></span>
+        </div>
+
+        <div class="contact-strip">
+          <span style="font-size:0.83rem;font-weight:800;">✉️ Пошта:</span>
+          <a href="mailto:oleksijbezklejnij@gmail.com" class="email-anchor">oleksijbezklejnij@gmail.com</a>
+          <button type="button" class="mini-pill-btn" data-copy="oleksijbezklejnij@gmail.com">📋 Скопіювати пошту</button>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="mini-pill-btn">💻 GitHub</a>
+        </div>
+
+        <h1 class="hero-title">
+          CS FUNDAMENT: <span>фундамент сучасного IT</span>
+        </h1>
+        <p class="hero-lead">
+          Зрозумілий інтерактивний портал із комп’ютерних наук. Без складної теорії — пояснюємо простими словами, як працюють алгоритми, пам’ять, бази даних та інтернет.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#fundamentals" class="btn btn-primary">🚀 8 основ простими словами</a>
+          <a href="#algorithms" class="btn btn-secondary">📊 Сортувати свої числа</a>
+          <button type="button" class="btn btn-emerald" id="heroFireworksBtn">🚀 Запуск феєрії</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-tile prism-card">
+            <div class="stat-val" data-count="8">8</div>
+            <div class="stat-name">Простих тем</div>
+          </div>
+          <div class="stat-tile prism-card">
+            <div class="stat-val" data-count="2">2</div>
+            <div class="stat-name">HD-відеоплеєри</div>
+          </div>
+          <div class="stat-tile prism-card">
+            <div class="stat-val" data-count="8">8</div>
+            <div class="stat-name">Питань у квізі</div>
+          </div>
+          <div class="stat-tile prism-card">
+            <div class="stat-val" data-count="120">120+</div>
+            <div class="stat-name">FPS адаптація</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ВІДЕО №1 У HERO (#hero-video) -->
+      <div class="video-shell" aria-label="Головна відеодемонстрація CS">
+        <div class="video-topbar">
+          <div class="win-dots">
+            <span class="win-dot" style="background:#ef4444;"></span>
+            <span class="win-dot" style="background:#f59e0b;"></span>
+            <span class="win-dot" style="background:#10b981;"></span>
+            <span style="font-family:var(--font-mono);font-size:0.76rem;font-weight:800;margin-left:0.4rem;">hero_cs_stream_1280x720.mp4</span>
+          </div>
+          <span id="v1Status" style="font-family:var(--font-mono);font-size:0.72rem;font-weight:800;color:#6ee7b7;">● ВІДТВОРЮЄТЬСЯ</span>
+        </div>
+
+        <div class="scene-switcher" id="v1Tabs">
+          <button type="button" class="scene-tab active" data-scene="0">1. Як працюють алгоритми</button>
+          <button type="button" class="scene-tab" data-scene="1">2. Як комп’ютер рахує в 0 і 1</button>
+          <button type="button" class="scene-tab" data-scene="2">3. Як летять дані в Інтернеті</button>
+        </div>
+
+        <div class="video-viewport">
+          <canvas id="v1Canvas" width="1280" height="720" style="width:100%;height:100%;display:block;"></canvas>
+          <video id="hero-video" autoplay muted loop playsinline webkit-playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;"></video>
+        </div>
+
+        <div class="video-bar">
+          <button type="button" class="v-ctrl-btn" id="v1ToggleBtn">⏸ Пауза</button>
+          <div class="v-timeline" id="v1Progress">
+            <div class="v-timeline-fill" id="v1ProgressBar"></div>
+          </div>
+          <span class="v-clock" id="v1Time">00:00 / 00:30</span>
+          <button type="button" class="v-ctrl-btn alt" id="v1AudioBtn">🔇 Звук: Вимк</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       2. ІНТЕРАКТИВНІ НАПРЯМИ КОМП’ЮТЕРНИХ НАУК (#directions)
+       ======================================================================== -->
+  <section id="directions" class="section">
+    <div class="section-head">
+      <span class="eyebrow">01 • Сфери IT</span>
+      <h2 class="section-title">Напрями комп’ютерних наук</h2>
+      <p class="section-desc">
+        Натискай на категорії, щоб подивитися, чим займаються різні фахівці в IT.
+      </p>
+    </div>
+
+    <div class="filter-pills" id="dirFilters">
+      <button type="button" class="pill-btn active" data-filter="all">Усі напрями (6)</button>
+      <button type="button" class="pill-btn" data-filter="ai">Штучний інтелект</button>
+      <button type="button" class="pill-btn" data-filter="sec">Кібербезпека</button>
+      <button type="button" class="pill-btn" data-filter="dev">Розробка сайтів і програм</button>
+      <button type="button" class="pill-btn" data-filter="net">Мережі та хмари</button>
+      <button type="button" class="pill-btn" data-filter="data">Аналіз даних</button>
+      <button type="button" class="pill-btn" data-filter="game">3D-графіка та симуляції</button>
+    </div>
+
+    <div class="cards-grid" id="directionsGrid"></div>
+  </section>
+
+  <!-- ========================================================================
+       3. 8 ОСНОВ COMPUTER SCIENCE ПРОСТИМИ СЛОВАМИ (#fundamentals)
+       ======================================================================== -->
+  <section id="fundamentals" class="section">
+    <div class="section-head">
+      <span class="eyebrow">02 • База для початківців</span>
+      <h2 class="section-title">8 основ Computer Science простими словами</h2>
+      <p class="section-desc">
+        Жодних складних формул — тільки короткі життєві пояснення та прості кнопки, щоб усе спробувати самому.
+      </p>
+    </div>
+
+    <div class="modules-grid">
+      <!-- 1. Логіка Так / Ні -->
+      <article class="module-card prism-card" id="mod-discrete">
+        <span class="eyebrow" style="margin-bottom:0.5rem;">Тема 01 • Логіка комп’ютера</span>
+        <h3 style="font-size:1.28rem;font-weight:900;margin-bottom:0.55rem;">Як комп’ютер приймає рішення (Так / Ні)</h3>
+        <div class="plain-box">
+          <strong>💡 Простими словами:</strong> Програма постійно перевіряє умови. Наприклад, щоб зайти в акаунт, має бути вірним <strong>І логін, І пароль</strong>. У комп’ютері «Так» — це <strong>1</strong>, а «Ні» — це <strong>0</strong>.
+        </div>
+        <div class="sim-box">
+          <div class="sim-title">🔐 Перевір вхід в акаунт (натискай кнопки)</div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.65rem;">
+            <button type="button" class="btn btn-primary" id="btnGateA" style="padding:0.45rem 0.9rem;font-size:0.82rem;">Логін вірний = ТАК (1)</button>
+            <button type="button" class="btn btn-secondary" id="btnGateB" style="padding:0.45rem 0.9rem;font-size:0.82rem;">Пароль вірний = НІ (0)</button>
+            <select id="gateSelect" style="padding:0.45rem 0.7rem;border-radius:10px;border:1.5px solid #94a3b8;background:#ffffff;font-weight:800;font-size:0.82rem;">
+              <option value="AND">Правило «І» (потрібні обидва ТАК)</option>
+              <option value="OR">Правило «АБО» (достатньо хоча б одного ТАК)</option>
+              <option value="XOR">Правило «Тільки одне» (мають бути різні)</option>
+            </select>
+          </div>
+          <div id="gateResult" style="font-weight:900;font-size:0.9rem;color:var(--accent-blue);margin-bottom:0.6rem;"></div>
+          <div id="truthTableWrap"></div>
+        </div>
+      </article>
+
+      <!-- 2. Стек і Черга -->
+      <article class="module-card prism-card" id="mod-ds">
+        <span class="eyebrow" style="margin-bottom:0.5rem;">Тема 02 • Зберігання даних</span>
+        <h3 style="font-size:1.28rem;font-weight:900;margin-bottom:0.55rem;">Стек та Черга: два способи складати дані</h3>
+        <div class="plain-box">
+          <strong>💡 Простими словами:</strong> <strong>Стек (LIFO)</strong> — як стопка тарілок: останню поклали зверху, її ж першою і заберемо. <strong>Черга (FIFO)</strong> — як черга у кав’ярні: хто прийшов першим, того першим і обслужать.
+        </div>
+        <div class="sim-box">
+          <div class="sim-title">📦 Наочне порівняння Стеку та Черги</div>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+            <input type="text" id="dsInput" value="Задача_4" maxlength="10" style="width:105px;padding:0.45rem 0.65rem;border-radius:10px;border:1.5px solid #94a3b8;background:#ffffff;font-family:var(--font-mono);font-weight:800;font-size:0.82rem;" />
+            <button type="button" class="btn btn-primary" id="dsPushBtn" style="padding:0.45rem 0.8rem;font-size:0.8rem;">+ Додати в обидва</button>
+            <button type="button" class="btn btn-secondary" id="dsPopStackBtn" style="padding:0.45rem 0.8rem;font-size:0.8rem;">📚 Стек: зняти верхній</button>
+            <button type="button" class="btn btn-emerald" id="dsPopQueueBtn" style="padding:0.45rem 0.8rem;font-size:0.8rem;">🚶 Черга: забрати перший</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;">
+            <div style="background:#ffffff;border:1.5px solid #c4b5fd;border-radius:12px;padding:0.65rem;">
+              <div style="font-size:0.76rem;font-weight:900;color:var(--accent-violet);margin-bottom:0.45rem;">📚 СТЕК (Верхній виходить першим)</div>
+              <div id="stackVisualBox" style="display:flex;flex-direction:column-reverse;gap:0.32rem;min-height:110px;justify-content:flex-start;"></div>
+            </div>
+            <div style="background:#ffffff;border:1.5px solid #6ee7b7;border-radius:12px;padding:0.65rem;">
+              <div style="font-size:0.76rem;font-weight:900;color:var(--accent-emerald);margin-bottom:0.45rem;">🚶 ЧЕРГА (Перший виходить зліва)</div>
+              <div id="queueVisualBox" style="display:flex;flex-direction:column;gap:0.32rem;min-height:110px;justify-content:flex-start;"></div>
+            </div>
+          </div>
+          <div id="dsLog" style="margin-top:0.6rem;font-size:0.84rem;font-weight:800;color:var(--accent-blue);"></div>
+        </div>
+      </article>
+
+      <!-- 3. Швидкість алгоритмів -->
+      <article class="module-card prism-card" id="mod-bigo">
+        <span class="eyebrow" style="margin-bottom:0.5rem;">Тема 03 • Швидкість програм</span>
+        <h3 style="font-size:1.28rem;font-weight:900;margin-bottom:0.55rem;">Чому одні програми літають, а інші гальмують</h3>
+        <div class="plain-box">
+          <strong>💡 Простими словами:</strong> Уяви, що ти шукаєш слово у словнику. Можна гортати кожну сторінку підряд (це довго), а можна відкривати посередині й відкидати зайву половину (це <strong>бінарний пошук</strong> — у десятки разів швидше!).
+        </div>
+        <div class="sim-box">
+          <div class="sim-title">⚡ Порівняй кількість кроків для пошуку серед <em>n</em> елементів</div>
+          <label for="bigOSlider" style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:800;margin-bottom:0.35rem;">
+            <span>Кількість елементів у списку:</span>
+            <span id="bigONLabel" style="font-family:var(--font-mono);color:var(--accent-blue);">100 елементів</span>
+          </label>
+          <input type="range" id="bigOSlider" min="10" max="500" step="10" value="100" style="width:100%;margin-bottom:0.65rem;accent-color:var(--accent-blue);" />
+          <div id="bigOBars" style="display:grid;gap:0.45rem;margin-bottom:0.65rem;"></div>
+          <svg id="bigOSvg" viewBox="0 0 420 145" style="width:100%;height:140px;background:#ffffff;border:1.5px solid #cbd5e1;border-radius:12px;"></svg>
+        </div>
+      </article>
+
+      <!-- 4. Нулі та одиниці (Двійкова система) -->
+      <article class="module-card prism-card" id="mod-arch">
+        <span class="eyebrow" style="margin-bottom:0.5rem;">Тема 04 • Мова процесора</span>
+        <h3 style="font-size:1.28rem;font-weight:900;margin-bottom:0.55rem;">Як комп’ютер записує числа нулями та одиницями</h3>
+        <div class="plain-box">
+          <strong>💡 Простими словами:</strong> Усередині процесора немає цифр від 0 до 9 — є лише 8 лампочок (бітів) з «вагою» 128, 64, 32, 16, 8, 4, 2 та 1. Коли лампочка горить (<strong>1</strong>), її число додається до суми!
+        </div>
+        <div class="sim-box">
+          <div class="sim-title">💡 Натискай на біти (0 або 1), щоб зібрати своє число</div>
+          <div id="bitGrid" style="display:flex;gap:0.32rem;flex-wrap:wrap;margin-bottom:0.7rem;"></div>
+          <div id="bitReadout" style="background:#ffffff;padding:0.75rem;border-radius:11px;border:1.5px solid #93c5fd;font-family:var(--font-mono);font-size:0.86rem;font-weight:900;"></div>
+        </div>
+      </article>
+
+      <!-- 5. Операційні системи -->
+      <article class="module-card prism-card" id="mod-os">
+        <span class="eyebrow" style="margin-bottom:0.5rem;">Тема 05 • Операційна система</span>
+        <h3 style="font-size:1.28rem;font-weight:900;margin-bottom:0.55rem;">Як Windows або Android запускає кілька програм разом</h3>
+        <div class="plain-box">
+          <strong>💡 Простими словами:</strong> Навіть якщо в комп’ютера один процесор, операційна система дає кожній програмі по черзі маленьку порцію часу (по колу — <strong>Round Robin</strong>), тому ти можеш одночасно слухати музику і гортати сайт.
+        </div>
+        <div class="sim-box">
+          <div class="sim-title">⚙️ Планувальник процесора (натискай крок або автозапуск)</div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.65rem;">
+            <button type="button" class="btn btn-primary" id="osTickBtn" style="padding:0.45rem 0.9rem;font-size:0.82rem;">▶ Дати крок процесора</button>
+            <button type="button" class="btn btn-emerald" id="osAutoBtn" style="padding:0.45rem 0.9rem;font-size:0.82rem;">⚡ Авто-симуляція</button>
+            <button type="button" class="btn btn-secondary" id="osResetBtn" style="padding:0.45rem 0.85rem;font-size:0.82rem;">↺ Скинути</button>
+          </div>
+          <div id="osProcsList" style="display:grid;gap:0.45rem;margin-bottom:0.65rem;"></div>
+          <div style="font-size:0.76rem;font-weight:800;color:var(--text-muted);margin-bottom:0.3rem;">Хронологія виконання процесором (діаграма Ганта):</div>
+          <div id="osGantt" style="display:flex;flex-wrap:wrap;gap:0.35rem;min-height:38px;padding:0.5rem;background:#ffffff;border:1.5px solid #cbd5e1;border-radius:10px;align-items:center;"></div>
+        </div>
+      </article>
+
+      <!-- 6. Бази даних і SQL -->
+      <article class="module-card prism-card" id="mod-sql">
+        <span class="eyebrow" style="margin-bottom:0.5rem;">Тема 06 • Бази даних</span>
+        <h3 style="font-size:1.28rem;font-weight:900;margin-bottom:0.55rem;">Де сайти зберігають користувачів і як їх шукають</h3>
+        <div class="plain-box">
+          <strong>💡 Простими словами:</strong> База даних — це як розумна таблиця Excel, тільки на мільйони рядків. За допомогою простих команд (<strong>SQL</strong>) сайт миттєво фільтрує або сортує потрібні записи.
+        </div>
+        <div class="sim-box">
+          <div class="sim-title">🗄️ Спробуй відфільтрувати таблицю студентів</div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.6rem;">
+            <button type="button" class="pill-btn active sql-preset" data-sql="all">Показати всіх</button>
+            <button type="button" class="pill-btn sql-preset" data-sql="top">Тільки відмінники (92+)</button>
+            <button type="button" class="pill-btn sql-preset" data-sql="desc">Сортувати за балом ↓</button>
+          </div>
+          <input type="text" id="sqlSearchInput" placeholder="Пошук за прізвищем..." style="width:100%;padding:0.45rem 0.7rem;border-radius:10px;border:1.5px solid #94a3b8;background:#ffffff;font-size:0.82rem;font-weight:700;margin-bottom:0.6rem;" />
+          <div id="sqlTableOutput"></div>
+        </div>
+      </article>
+
+      <!-- 7. Перевірка правил у програмах -->
+      <article class="module-card prism-card" id="mod-dfa">
+        <span class="eyebrow" style="margin-bottom:0.5rem;">Тема 07 • Перевірка даних</span>
+        <h3 style="font-size:1.28rem;font-weight:900;margin-bottom:0.55rem;">Як сайт перевіряє надійність твого пароля</h3>
+        <div class="plain-box">
+          <strong>💡 Простими словами:</strong> Коли ти реєструєшся на сайті, програма покроково перевіряє твій пароль за правилами (довжина, наявність цифр та великих літер), перш ніж зберегти його.
+        </div>
+        <div class="sim-box">
+          <div class="sim-title">🔑 Введи тестовий пароль і подивись на перевірку</div>
+          <input type="text" id="passTestInput" value="Student2026" placeholder="Введи будь-який пароль..." style="width:100%;padding:0.5rem 0.75rem;border-radius:10px;border:1.5px solid #94a3b8;background:#ffffff;font-family:var(--font-mono);font-weight:800;margin-bottom:0.65rem;" />
+          <div id="passRulesBox" style="display:grid;gap:0.35rem;font-size:0.84rem;font-weight:800;"></div>
+        </div>
+      </article>
+
+      <!-- 8. IP-адреси та мережеві підмережі (IPv4) -->
+      <article class="module-card prism-card" id="mod-net">
+        <span class="eyebrow" style="margin-bottom:0.5rem;">Тема 08 • Комп’ютерні мережі</span>
+        <h3 style="font-size:1.28rem;font-weight:900;margin-bottom:0.55rem;">IPv4-адресація та маска підмережі (CIDR)</h3>
+        <div class="plain-box">
+          <strong>💡 Простими словами:</strong> Кожен пристрій у мережі має <strong>IP-адресу</strong> з 4 чисел (32 біти). <strong>Маска підмережі</strong> (наприклад, <code>/24</code>) ділить цю адресу на дві частини: номер самої мережі (як назва вулиці) та номер конкретного пристрою в ній (як номер будинку).
+        </div>
+        <div class="sim-box">
+          <div class="sim-title">🌐 Інтерактивний калькулятор IPv4-підмережі</div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.65rem;">
+            <input type="text" id="ipAddressInput" value="192.168.1.42" placeholder="192.168.1.42" style="flex:1;min-width:140px;padding:0.48rem 0.75rem;border-radius:10px;border:1.5px solid #94a3b8;background:#ffffff;font-family:var(--font-mono);font-weight:800;font-size:0.84rem;" />
+            <select id="cidrSelect" style="padding:0.48rem 0.75rem;border-radius:10px;border:1.5px solid #94a3b8;background:#ffffff;font-family:var(--font-mono);font-weight:800;font-size:0.84rem;">
+              <option value="24">/24 (255.255.255.0 — домашня мережа)</option>
+              <option value="16">/16 (255.255.0.0 — мережа університету)</option>
+              <option value="26">/26 (255.255.255.192 — малий офіс)</option>
+              <option value="30">/30 (255.255.255.252 — канал між 2 роутерами)</option>
+            </select>
+          </div>
+          <div id="ipCalcOutput" style="background:#ffffff;padding:0.75rem;border-radius:11px;border:1.5px solid #93c5fd;font-size:0.82rem;font-weight:700;line-height:1.6;"></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. ДРУГИЙ ВАЖЛИВИЙ ВІДЕОРОЗБІР (#deep-video)
+       ======================================================================== -->
+  <section id="deep-video" class="section">
+    <div class="section-head">
+      <span class="eyebrow">03 • Наочний відеорозбір</span>
+      <h2 class="section-title">Як комп’ютер мислить: від сигналів до штучного інтелекту</h2>
+      <p class="section-desc">
+        Перемикай три прості відеосюжети нижче та читай короткі пояснення під екраном.
+      </p>
+    </div>
+
+    <div class="video-shell" style="max-width:1040px;margin:0 auto;">
+      <div class="video-topbar">
+        <div class="win-dots">
+          <span class="win-dot" style="background:#ef4444;"></span>
+          <span class="win-dot" style="background:#f59e0b;"></span>
+          <span class="win-dot" style="background:#10b981;"></span>
+          <span style="font-family:var(--font-mono);font-size:0.78rem;font-weight:800;margin-left:0.4rem;">deep_cs_architecture_hd.mp4</span>
+        </div>
+        <span id="v2Status" style="font-family:var(--font-mono);font-size:0.74rem;font-weight:800;color:#38bdf8;">● РОЗДІЛ 1 З 3</span>
+      </div>
+
+      <div class="scene-switcher" id="v2Tabs">
+        <button type="button" class="scene-tab active" data-chapter="0">01. Як процесор виконує команди</button>
+        <button type="button" class="scene-tab" data-chapter="1">02. Чому швидкий пошук кращий за перебір</button>
+        <button type="button" class="scene-tab" data-chapter="2">03. Як навчаються нейронні мережі</button>
+      </div>
+
+      <div class="video-viewport">
+        <canvas id="v2Canvas" width="1280" height="720" style="width:100%;height:100%;display:block;"></canvas>
+        <video id="v2Player" autoplay muted loop playsinline webkit-playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;"></video>
+      </div>
+
+      <div class="video-bar">
+        <button type="button" class="v-ctrl-btn" id="v2ToggleBtn">⏸ Пауза</button>
+        <div class="v-timeline" id="v2Progress">
+          <div class="v-timeline-fill" id="v2ProgressBar"></div>
+        </div>
+        <span class="v-clock" id="v2Time">00:00 / 00:30</span>
+        <button type="button" class="v-ctrl-btn alt" id="v2AudioBtn">🔇 Звук: Вимк</button>
+      </div>
+
+      <div class="subtitle-card" id="v2Subtitle">
+        💬 <strong>Пояснення до кадру:</strong> Процесор бере команду з пам’яті, розшифровує її та виконує обчислення за мільярдну частку секунди.
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. РЕАЛЬНІ ПРИКЛАДИ ЗАСТОСУВАННЯ (#applications)
+       ======================================================================== -->
+  <section id="applications" class="section">
+    <div class="section-head">
+      <span class="eyebrow">04 • Технології навколо нас</span>
+      <h2 class="section-title">Де це працює у звичайному житті</h2>
+      <p class="section-desc">
+        Прості приклади того, як алгоритми та бази даних допомагають нам щодня.
+      </p>
+    </div>
+
+    <div class="cards-grid">
+      <article class="item-card prism-card">
+        <div>
+          <div class="icon-box" style="background:#eff6ff;color:#2563eb;">🗺️</div>
+          <h3 style="font-size:1.15rem;font-weight:900;margin-bottom:0.45rem;">Навігатор у смартфоні</h3>
+          <p style="font-size:0.92rem;color:var(--text-body);">
+            Карта міста для програми — це набір точок (перехресть) і доріг між ними. Спеціальний алгоритм за секунду знаходить найкоротший маршрут в об’їзд заторів.
+          </p>
+        </div>
+        <div class="tags-line"><span class="tag-chip">Пошук шляху</span><span class="tag-chip">Карти</span></div>
+      </article>
+
+      <article class="item-card prism-card">
+        <div>
+          <div class="icon-box" style="background:#ecfdf5;color:#059669;">🏦</div>
+          <h3 style="font-size:1.15rem;font-weight:900;margin-bottom:0.45rem;">Онлайн-банкінг та оплата</h3>
+          <p style="font-size:0.92rem;color:var(--text-body);">
+            Кожен переказ грошей шифрується, щоб ніхто сторонній не міг перехопити дані картки, а база даних миттєво оновлює баланс на рахунку.
+          </p>
+        </div>
+        <div class="tags-line"><span class="tag-chip">Шифрування</span><span class="tag-chip">Захист даних</span></div>
+      </article>
+
+      <article class="item-card prism-card">
+        <div>
+          <div class="icon-box" style="background:#f5f3ff;color:#7c3aed;">💬</div>
+          <h3 style="font-size:1.15rem;font-weight:900;margin-bottom:0.45rem;">Месенджери та чати</h3>
+          <p style="font-size:0.92rem;color:var(--text-body);">
+            Повідомлення стають у чергу на сервері та миттєво доставляються другу, навіть якщо він зараз у дорозі або перемикається між Wi-Fi та мобільним інтернетом.
+          </p>
+        </div>
+        <div class="tags-line"><span class="tag-chip">Черга повідомлень</span><span class="tag-chip">Мережа</span></div>
+      </article>
+
+      <article class="item-card prism-card">
+        <div>
+          <div class="icon-box" style="background:#fdf2f8;color:#db2777;">🎬</div>
+          <h3 style="font-size:1.15rem;font-weight:900;margin-bottom:0.45rem;">Відео в YouTube та TikTok</h3>
+          <p style="font-size:0.92rem;color:var(--text-body);">
+            Алгоритми стискають відео, щоб воно не «зависало» при слабкому інтернеті, а рекомендаційна система підбирає ролики за твоїми інтересами.
+          </p>
+        </div>
+        <div class="tags-line"><span class="tag-chip">Стиснення відео</span><span class="tag-chip">Рекомендації</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. АНІМОВАНЕ СОРТУВАННЯ БУЛЬБАШКОЮ З ВЛАСНИМИ ЧИСЛАМИ (#algorithms)
+       ======================================================================== -->
+  <section id="algorithms" class="section">
+    <div class="section-head">
+      <span class="eyebrow">05 • Наочний алгоритм</span>
+      <h2 class="section-title">Анімоване сортування бульбашкою</h2>
+      <p class="section-desc">
+        Впиши будь-які свої числа через кому або пробіл — алгоритм порівняє сусідні стовпчики і «виштовхне» найбільші числа праворуч, як бульбашки повітря у воді.
+      </p>
+    </div>
+
+    <div class="prism-card" style="padding:1.75rem;">
+      <div style="display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;margin-bottom:0.95rem;">
+        <label for="bubble-custom-input" style="font-size:0.86rem;font-weight:900;">Власні числа:</label>
+        <input type="text" id="bubble-custom-input" value="48, -12, 75, 19, 92, 5, 61, -3, 34, 84" placeholder="Напр.: 42, -7, 15, 99, 3, 28" style="flex:1;min-width:220px;padding:0.55rem 0.85rem;border-radius:11px;border:1.5px solid #818cf8;background:#ffffff;font-family:var(--font-mono);font-size:0.86rem;font-weight:800;" />
+        <button type="button" class="btn btn-primary" id="bubbleApplyBtn" style="padding:0.55rem 1rem;font-size:0.84rem;">✓ Застосувати числа</button>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:1.1rem;">
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+          <button type="button" class="btn btn-emerald" id="sortStartBtn" style="padding:0.52rem 1rem;font-size:0.84rem;">▶ Старт</button>
+          <button type="button" class="btn btn-secondary" id="sortStepBtn" style="padding:0.52rem 0.9rem;font-size:0.84rem;">⏭ Крок</button>
+          <button type="button" class="btn btn-secondary" id="presetRandomBtn" style="padding:0.52rem 0.85rem;font-size:0.82rem;">🎲 Випадкові</button>
+          <button type="button" class="btn btn-secondary" id="presetReverseBtn" style="padding:0.52rem 0.85rem;font-size:0.82rem;">📉 Зворотний порядок</button>
+          <button type="button" class="btn btn-secondary" id="presetNearlyBtn" style="padding:0.52rem 0.85rem;font-size:0.82rem;">⚡ Майже відсортовані</button>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+          <label style="font-size:0.82rem;font-weight:800;">
+            Швидкість:
+            <input type="range" id="sortSpeed" min="40" max="450" step="20" value="180" style="accent-color:var(--accent-blue);vertical-align:middle;" />
+          </label>
+          <span style="font-family:var(--font-mono);font-size:0.82rem;font-weight:800;background:#eff6ff;border:1px solid #93c5fd;padding:0.35rem 0.7rem;border-radius:10px;">
+            Порівнянь: <strong id="sortCompCount">0</strong> | Обмінів: <strong id="sortSwapCount">0</strong>
+          </span>
+        </div>
+      </div>
+
+      <div class="sort-layout">
+        <div>
+          <div class="bars-stage" id="sortBarsBox"></div>
+          <div class="plain-box" id="sortExplain" style="margin-top:0.95rem;margin-bottom:0;">
+            💬 Натисни <strong>«Старт»</strong> або <strong>«Крок»</strong>, щоб запустити сортування.
+          </div>
+        </div>
+
+        <div class="pseudocode-box">
+          <div style="color:#38bdf8;font-weight:800;margin-bottom:0.45rem;">// Як працює алгоритм по кроках:</div>
+          <div class="code-line" id="cl-1">1. Проходимо по списку зліва направо</div>
+          <div class="code-line" id="cl-2">2. Беремо два сусідні числа</div>
+          <div class="code-line" id="cl-3">3. Якщо ліве число БІЛЬШЕ за праве:</div>
+          <div class="code-line" id="cl-4">4.   міняємо їх місцями!</div>
+          <div class="code-line" id="cl-5">5. Готово — усі числа по порядку!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. ЛАБОРАТОРІЯ МАСИВІВ (#array-lab)
+       ======================================================================== -->
+  <section id="array-lab" class="section">
+    <div class="section-head">
+      <span class="eyebrow">06 • Пошук у списку</span>
+      <h2 class="section-title">Лабораторія масивів: Звичайний та Швидкий пошук</h2>
+      <p class="section-desc">
+        Порівняй звичайний перебір підряд і швидкий пошук діленням навпіл — подивись, скільки кроків знадобиться кожному способу.
+      </p>
+    </div>
+
+    <div class="prism-card" style="padding:1.75rem;">
+      <div style="display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;margin-bottom:1.1rem;">
+        <label style="font-size:0.85rem;font-weight:800;">
+          Шукане число:
+          <input type="number" id="arrTargetInput" value="42" style="width:88px;padding:0.48rem 0.65rem;border-radius:10px;border:1.5px solid #94a3b8;background:#ffffff;font-family:var(--font-mono);font-weight:800;" />
+        </label>
+        <button type="button" class="btn btn-primary" id="arrAddBtn" style="padding:0.48rem 0.88rem;font-size:0.83rem;">+ Додати в список</button>
+        <button type="button" class="btn btn-secondary" id="arrPopBtn" style="padding:0.48rem 0.88rem;font-size:0.83rem;">− Видалити останнє</button>
+        <button type="button" class="btn btn-secondary" id="arrRandomBtn" style="padding:0.48rem 0.88rem;font-size:0.83rem;">🎲 Новий список</button>
+        <button type="button" class="btn btn-secondary" id="arrLinearBtn" style="padding:0.48rem 0.88rem;font-size:0.83rem;">🔍 Перебір підряд</button>
+        <button type="button" class="btn btn-emerald" id="arrBinaryBtn" style="padding:0.48rem 0.88rem;font-size:0.83rem;">⚡ Швидкий пошук навпіл</button>
+      </div>
+
+      <div class="array-stage" id="arrayRow"></div>
+
+      <div class="plain-box" id="arrayMessage" style="margin-top:0.95rem;margin-bottom:0;">
+        💬 Спробуй знайти число <strong>42</strong> обома способами та порівняй кількість кроків!
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       8. ІНТЕРАКТИВНИЙ КВІЗ НА 8 ПИТАНЬ (#quiz)
+       ======================================================================== -->
+  <section id="quiz" class="section">
+    <div class="section-head" style="margin:0 auto 2rem;text-align:center;">
+      <span class="eyebrow">07 • Перевір себе</span>
+      <h2 class="section-title">Простий квіз на 8 питань</h2>
+      <p class="section-desc">
+        Усі відповіді є в поясненнях вище — перевір, як легко ти запам’ятав основи IT.
+      </p>
+    </div>
+
+    <div class="quiz-wrapper prism-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:0.9rem;margin-bottom:0.65rem;">
+        <span id="quizStepText">Питання 1 з 8</span>
+        <span id="quizScoreText" style="font-family:var(--font-mono);color:var(--accent-blue);">Правильних: 0 / 8</span>
+      </div>
+      <div style="height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:1.4rem;">
+        <div id="quizBar" style="height:100%;width:12.5%;background:var(--grad-prism);transition:width 0.25s ease;"></div>
+      </div>
+
+      <div id="quizMain">
+        <h3 id="quizQText" style="font-size:1.16rem;font-weight:900;margin-bottom:1rem;"></h3>
+        <div id="quizOpts" style="display:grid;gap:0.7rem;margin-bottom:1rem;"></div>
+        <div id="quizExplainBox" style="display:none;padding:0.95rem 1.1rem;border-radius:12px;font-size:0.92rem;font-weight:700;margin-bottom:1rem;"></div>
+        <div style="display:flex;justify-content:flex-end;">
+          <button type="button" class="btn btn-primary" id="quizNextBtn" style="display:none;">Наступне питання →</button>
+        </div>
+      </div>
+
+      <div id="quizEnd" style="display:none;text-align:center;padding:1rem 0;">
+        <div style="font-size:3rem;margin-bottom:0.5rem;">🏆</div>
+        <h3 id="quizFinalHead" style="font-size:1.55rem;font-weight:900;margin-bottom:0.5rem;"></h3>
+        <p id="quizFinalText" style="color:var(--text-muted);margin-bottom:1.4rem;"></p>
+        <button type="button" class="btn btn-primary" id="quizAgainBtn">↺ Пройти квіз знову</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       9. ПСЕВДОТЕРМІНАЛ CS SHELL (#terminal)
+       ======================================================================== -->
+  <section id="terminal" class="section">
+    <div class="section-head">
+      <span class="eyebrow">08 • Командний рядок</span>
+      <h2 class="section-title">Псевдотермінал CS Shell</h2>
+      <p class="section-desc">
+        Натискай на готові кнопки команд нижче або вводь свої, щоб побачити, як розробники керують комп’ютером текстом.
+      </p>
+    </div>
+
+    <div class="terminal-card">
+      <div class="terminal-head">
+        <div class="win-dots">
+          <span class="win-dot" style="background:#ef4444;"></span>
+          <span class="win-dot" style="background:#f59e0b;"></span>
+          <span class="win-dot" style="background:#10b981;"></span>
+          <span style="font-family:var(--font-mono);font-size:0.8rem;font-weight:800;margin-left:0.45rem;">oleksij@cs-fundament:~</span>
+        </div>
+        <span style="font-family:var(--font-mono);font-size:0.74rem;color:#38bdf8;font-weight:800;">CS SHELL v2.6</span>
+      </div>
+
+      <div class="terminal-out" id="termLog"></div>
+
+      <div class="terminal-bar">
+        <button type="button" class="cmd-chip" data-cmd="help">help</button>
+        <button type="button" class="cmd-chip" data-cmd="author">author</button>
+        <button type="button" class="cmd-chip" data-cmd="bin 42">bin 42</button>
+        <button type="button" class="cmd-chip" data-cmd="sort">sort</button>
+        <button type="button" class="cmd-chip" data-cmd="rocket">rocket</button>
+        <button type="button" class="cmd-chip" data-cmd="clear">clear</button>
+      </div>
+
+      <form class="terminal-form" id="termForm">
+        <span style="font-family:var(--font-mono);font-weight:800;color:#38bdf8;">cs&gt;</span>
+        <input type="text" class="terminal-input" id="termInput" placeholder="Натисни кнопку вище або введи help..." autocomplete="off" />
+        <button type="submit" class="btn btn-primary" style="padding:0.45rem 0.95rem;font-size:0.82rem;">Виконати</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       10. ІНТЕРАКТИВНА ІСТОРІЯ ОБЧИСЛЕНЬ (#history)
+       ======================================================================== -->
+  <section id="history" class="section">
+    <div class="section-head">
+      <span class="eyebrow">09 • Як усе починалося</span>
+      <h2 class="section-title">Коротка історія комп’ютерів</h2>
+      <p class="section-desc">
+        Натискай на роки, щоб дізнатися головні кроки розвитку комп’ютерної техніки.
+      </p>
+    </div>
+
+    <div class="filter-pills" id="historyTabs"></div>
+    <div class="prism-card" id="historyCard" style="padding:1.85rem;"></div>
+  </section>
+
+  <!-- ========================================================================
+       11. ДЖЕРЕЛА ТА РЕКОМЕНДОВАНА ЛІТЕРАТУРА (#sources)
+       ======================================================================== -->
+  <section id="sources" class="section">
+    <div class="section-head">
+      <span class="eyebrow">10 • Корисні матеріали</span>
+      <h2 class="section-title">Джерела та курси для навчання</h2>
+      <p class="section-desc">
+        Добірка найкращих безкоштовних курсів і книжок, з яких легко починати вивчати IT.
+      </p>
+    </div>
+
+    <div class="filter-pills" id="sourceFilters">
+      <button type="button" class="pill-btn active" data-sfilter="all">Усі джерела (6)</button>
+      <button type="button" class="pill-btn" data-sfilter="courses">Курси для початківців</button>
+      <button type="button" class="pill-btn" data-sfilter="books">Книги та посібники</button>
+      <button type="button" class="pill-btn" data-sfilter="standards">Довідники технологій</button>
+    </div>
+
+    <div class="cards-grid" id="sourcesList"></div>
+  </section>
+
+  <!-- ========================================================================
+       12. ФУТЕР ІЗ АВТОРСТВОМ, ПОШТОЮ ТА GITHUB
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:0.65rem;font-weight:900;font-size:1.12rem;margin-bottom:0.8rem;">
+          <span class="brand-badge" style="width:36px;height:36px;font-size:0.82rem;">&lt;CS/&gt;</span>
+          <span>CS FUNDAMENT — Комп’ютерні науки: фундамент сучасного IT</span>
+        </div>
+
+        <div class="author-badge" style="margin-bottom:0.75rem;">
+          <span class="pulse-dot"></span>
+          <span>Виконав: <strong>Олексій Безклейний</strong> • група <strong>1КН-26б</strong></span>
+        </div>
+
+        <div class="contact-strip" style="max-width:560px;margin-bottom:0;">
+          <span style="font-size:0.83rem;font-weight:800;">✉️ Пошта:</span>
+          <a href="mailto:oleksijbezklejnij@gmail.com" class="email-anchor">oleksijbezklejnij@gmail.com</a>
+          <button type="button" class="mini-pill-btn" data-copy="oleksijbezklejnij@gmail.com">📋 Скопіювати пошту</button>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="mini-pill-btn">💻 GitHub</a>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-weight:900;font-size:0.95rem;margin-bottom:0.65rem;">Навігація по розділах сайту:</div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:1rem;">
+          <a href="#directions" class="mini-pill-btn">Напрями CS</a>
+          <a href="#fundamentals" class="mini-pill-btn">8 основ простими словами</a>
+          <a href="#deep-video" class="mini-pill-btn">Відеорозбір</a>
+          <a href="#applications" class="mini-pill-btn">Застосування</a>
+          <a href="#algorithms" class="mini-pill-btn">Сортування</a>
+          <a href="#array-lab" class="mini-pill-btn">Масиви</a>
+          <a href="#quiz" class="mini-pill-btn">Квіз</a>
+          <a href="#terminal" class="mini-pill-btn">Термінал</a>
+          <a href="#history" class="mini-pill-btn">Історія</a>
+          <a href="#sources" class="mini-pill-btn">Джерела</a>
+        </div>
+        <a href="#hero" class="btn btn-primary" style="padding:0.52rem 1.05rem;font-size:0.84rem;">↑ Повернутися нагору</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Спливаюче повідомлення -->
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: ЖИВИЙ CANVAS, ВІДЕОПЛЕЄРИ, СИМУЛЯТОРИ, СОРТУВАННЯ ТА КВІЗ
+       ======================================================================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         0. ДОПОМІЖНІ УТИЛІТИ
+         ---------------------------------------------------------------------- */
+      let toastTimer = null;
+      function showToast(message) {
+        const toast = document.getElementById('toastBox');
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2600);
+      }
+
+      function copyText(text) {
+        if (!text) return;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(`📋 Скопійовано: ${text}`);
+        } catch (err) {
+          showToast('⚠️ Не вдалося скопіювати текст');
+        }
+        document.body.removeChild(ta);
+      }
+
+      if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+        CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+          const rad = Math.min(r || 0, w / 2, h / 2);
+          this.beginPath();
+          this.moveTo(x + rad, y);
+          this.arcTo(x + w, y, x + w, y + h, rad);
+          this.arcTo(x + w, y + h, x, y + h, rad);
+          this.arcTo(x, y + h, x, y, rad);
+          this.arcTo(x, y, x + w, y, rad);
+          this.closePath();
+          return this;
+        };
+      }
+
+      /* ----------------------------------------------------------------------
+         1. БАГАТОШАРОВИЙ ФОН (#bg-spectacle): 3D-СІТКА, БАГАТОГРАННИКИ, РАКЕТИ ТА САЛЮТ
+         ---------------------------------------------------------------------- */
+      let triggerFireworks = () => {};
+      let spawnRocketComet = () => {};
+      let currentBgMode = 'rocket';
+
+      function initSpectacleCanvas() {
+        const canvas = document.getElementById('bg-spectacle');
+        const ctx = canvas.getContext('2d');
+        let w = (canvas.width = window.innerWidth);
+        let h = (canvas.height = window.innerHeight);
+
+        window.addEventListener('resize', () => {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        }, { passive: true });
+
+        const symbols = ['0', '1', '{ }', 'SQL', 'AI', 'IP', 'π', '∞', '</>', '⚡', '🚀'];
+        const palette = ['#00d2ff', '#2563eb', '#7c3aed', '#ff2a85', '#ff9e00', '#00e676'];
+
+        const nodes = Array.from({ length: 32 }, (_, i) => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.72,
+          vy: (Math.random() - 0.5) * 0.72,
+          sym: symbols[i % symbols.length],
+          color: palette[i % palette.length],
+          size: 13 + (i % 4) * 3,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.024
+        }));
+
+        const polyhedra = Array.from({ length: 7 }, (_, i) => ({
+          x: (0.12 + (i * 0.13)) * w,
+          y: (0.18 + ((i * 29) % 65) / 100) * h,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          radius: 30 + (i % 3) * 16,
+          rx: Math.random() * Math.PI,
+          ry: Math.random() * Math.PI,
+          vrx: 0.008 + (i % 3) * 0.004,
+          vry: 0.011 + (i % 2) * 0.005,
+          type: i % 3,
+          color: palette[i % palette.length]
+        }));
+
+        const rockets = [];
+        const bursts = [];
+        const shockwaves = [];
+        const mouse = { x: -9999, y: -9999 };
+        let gridOffset = 0;
+        let lastTime = performance.now();
+        let fpsFrames = 0;
+        let fpsLastCheck = performance.now();
+        const fpsLabel = document.getElementById('fpsCounter');
+
+        window.addEventListener('mousemove', (e) => {
+          mouse.x = e.clientX;
+          mouse.y = e.clientY;
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+          if (e.touches && e.touches[0]) {
+            mouse.x = e.touches[0].clientX;
+            mouse.y = e.touches[0].clientY;
+          }
+        }, { passive: true });
+
+        spawnRocketComet = (startX, startY) => {
+          const fromLeft = Math.random() > 0.3;
+          const x = startX !== undefined ? startX : (fromLeft ? -50 : Math.random() * w * 0.65);
+          const y = startY !== undefined ? startY : (h * (0.35 + Math.random() * 0.6));
+          const angle = -Math.PI / 5.2 + (Math.random() - 0.5) * 0.2;
+          const speed = 9.5 + Math.random() * 5.5;
+          rockets.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            trail: [],
+            life: 1
+          });
+        };
+
+        setTimeout(() => spawnRocketComet(-30, h * 0.65), 150);
+        setTimeout(() => spawnRocketComet(w * 0.12, h * 0.92), 550);
+        setTimeout(() => spawnRocketComet(-40, h * 0.38), 1150);
+        setInterval(() => {
+          spawnRocketComet();
+        }, 1900);
+
+        triggerFireworks = (cx = w * 0.5, cy = h * 0.35) => {
+          shockwaves.push({
+            x: cx,
+            y: cy,
+            r: 8,
+            maxR: 260,
+            alpha: 0.85,
+            color: palette[Math.floor(Math.random() * palette.length)]
+          });
+          spawnRocketComet(cx - 120, cy + 140);
+
+          for (let i = 0; i < 48; i++) {
+            const ang = (Math.PI * 2 * i) / 48 + (Math.random() - 0.5) * 0.2;
+            const spd = 2.8 + Math.random() * 7.2;
+            bursts.push({
+              x: cx,
+              y: cy,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd - 1.6,
+              life: 1,
+              color: palette[i % palette.length],
+              sym: i % 3 === 0 ? symbols[i % symbols.length] : null,
+              r: 4 + Math.random() * 4.5
+            });
+          }
+        };
+
+        const spawnTapSpark = (tx, ty) => {
+          shockwaves.push({
+            x: tx,
+            y: ty,
+            r: 4,
+            maxR: 125,
+            alpha: 0.55,
+            color: '#00d2ff'
+          });
+          for (let i = 0; i < 10; i++) {
+            const ang = (Math.PI * 2 * i) / 10;
+            const spd = 2.0 + Math.random() * 2.8;
+            bursts.push({
+              x: tx,
+              y: ty,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd,
+              life: 0.8,
+              color: palette[i % palette.length],
+              sym: null,
+              r: 3.6
+            });
+          }
+        };
+
+        document.addEventListener('click', (e) => {
+          spawnTapSpark(e.clientX, e.clientY);
+        });
+
+        document.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches[0]) {
+            spawnTapSpark(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: true });
+
+        function drawPerspectiveCyberGrid(time, dt) {
+          const horizon = h * 0.52;
+          const scrollShift = (window.scrollY || 0) * 0.14;
+          gridOffset = (gridOffset + 1.35 * dt) % 48;
+
+          const alphaBase = currentBgMode === 'cyber' ? 0.34 : 0.24;
+          ctx.save();
+          ctx.strokeStyle = currentBgMode === 'prism'
+            ? `rgba(219, 39, 119, ${alphaBase})`
+            : `rgba(37, 99, 235, ${alphaBase})`;
+          ctx.lineWidth = 1.5;
+
+          const vanishX = w * 0.5 + (mouse.x > 0 ? (mouse.x - w * 0.5) * 0.1 : 0);
+          const cols = 18;
+          for (let i = -cols; i <= cols; i++) {
+            const topX = vanishX + i * 38;
+            const botX = vanishX + i * 165;
+            ctx.beginPath();
+            ctx.moveTo(topX, horizon);
+            ctx.lineTo(botX, h);
+            ctx.stroke();
+          }
+
+          for (let row = 0; row < 12; row++) {
+            const p = ((row * 48 + gridOffset + scrollShift) % (12 * 48)) / (12 * 48);
+            const y = horizon + Math.pow(p, 1.72) * (h - horizon);
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(w, y);
+            ctx.stroke();
+          }
+
+          const pulseX = ((time * 0.34) % (w + 340)) - 170;
+          const g = ctx.createLinearGradient(pulseX - 110, 0, pulseX + 110, 0);
+          g.addColorStop(0, 'rgba(0, 210, 255, 0)');
+          g.addColorStop(0.5, 'rgba(0, 210, 255, 0.48)');
+          g.addColorStop(1, 'rgba(0, 210, 255, 0)');
+          ctx.fillStyle = g;
+          ctx.fillRect(pulseX - 110, horizon, 220, h - horizon);
+          ctx.restore();
+        }
+
+        function draw3DPolyhedron(poly, dt) {
+          poly.x += poly.vx * dt;
+          poly.y += poly.vy * dt;
+          poly.rx += poly.vrx * dt;
+          poly.ry += poly.vry * dt;
+
+          if (poly.x < -60) poly.x = w + 60;
+          if (poly.x > w + 60) poly.x = -60;
+          if (poly.y < -60) poly.y = h + 60;
+          if (poly.y > h + 60) poly.y = -60;
+
+          ctx.save();
+          ctx.translate(poly.x, poly.y);
+          ctx.strokeStyle = poly.color;
+          ctx.lineWidth = currentBgMode === 'prism' ? 2.6 : 2.1;
+          ctx.globalAlpha = currentBgMode === 'prism' ? 0.52 : 0.42;
+
+          if (poly.type === 2) {
+            ctx.rotate(poly.rx);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, poly.radius, poly.radius * 0.42, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.rotate(poly.ry);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, poly.radius * 0.42, poly.radius, 0, 0, Math.PI * 2);
+            ctx.stroke();
+          } else if (poly.type === 1) {
+            const r = poly.radius;
+            const s = Math.sin(poly.rx) * r * 0.45;
+            ctx.beginPath();
+            ctx.moveTo(0, -r);
+            ctx.lineTo(r * 0.85, s);
+            ctx.lineTo(0, r);
+            ctx.lineTo(-r * 0.85, s);
+            ctx.closePath();
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(-r * 0.85, s);
+            ctx.lineTo(r * 0.85, s);
+            ctx.stroke();
+          } else {
+            const r = poly.radius * 0.72;
+            const off = Math.sin(poly.rx) * 14;
+            ctx.strokeRect(-r, -r, r * 2, r * 2);
+            ctx.strokeRect(-r + off, -r - off, r * 2, r * 2);
+            ctx.beginPath();
+            ctx.moveTo(-r, -r); ctx.lineTo(-r + off, -r - off);
+            ctx.moveTo(r, -r); ctx.lineTo(r + off, -r - off);
+            ctx.moveTo(-r, r); ctx.lineTo(-r + off, r - off);
+            ctx.moveTo(r, r); ctx.lineTo(r + off, r - off);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        function render(now) {
+          const dt = Math.min(2.5, (now - lastTime) / 16.6667);
+          lastTime = now;
+
+          fpsFrames++;
+          if (now - fpsLastCheck >= 500) {
+            const currentFps = Math.round((fpsFrames * 1000) / (now - fpsLastCheck));
+            if (fpsLabel) fpsLabel.textContent = `Онлайн • ${currentFps} FPS`;
+            fpsFrames = 0;
+            fpsLastCheck = now;
+          }
+
+          ctx.clearRect(0, 0, w, h);
+
+          drawPerspectiveCyberGrid(now, dt);
+
+          for (let i = 0; i < polyhedra.length; i++) {
+            draw3DPolyhedron(polyhedra[i], dt);
+          }
+
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            const dm = Math.hypot(n.x - mouse.x, n.y - mouse.y);
+            if (dm < 140 && dm > 1) {
+              n.x += ((n.x - mouse.x) / dm) * 2.2 * dt;
+              n.y += ((n.y - mouse.y) / dm) * 2.2 * dt;
+            }
+
+            n.x += n.vx * dt;
+            n.y += n.vy * dt;
+            n.angle += n.spin * dt;
+            if (n.x < -30) n.x = w + 30;
+            if (n.x > w + 30) n.x = -30;
+            if (n.y < -30) n.y = h + 30;
+            if (n.y > h + 30) n.y = -30;
+
+            if (dm < 185) {
+              ctx.strokeStyle = `rgba(0, 210, 255, ${(1 - dm / 185) * 0.42})`;
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.stroke();
+            }
+
+            for (let j = i + 1; j < nodes.length; j++) {
+              const m = nodes[j];
+              const d = Math.hypot(n.x - m.x, n.y - m.y);
+              if (d < 135) {
+                ctx.strokeStyle = `rgba(124, 58, 237, ${(1 - d / 135) * 0.16})`;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(n.x, n.y);
+                ctx.lineTo(m.x, m.y);
+                ctx.stroke();
+              }
+            }
+
+            ctx.save();
+            ctx.translate(n.x, n.y);
+            ctx.rotate(n.angle);
+            ctx.font = `900 ${n.size + 2}px JetBrains Mono, monospace`;
+            ctx.fillStyle = n.color;
+            ctx.globalAlpha = 0.48;
+            ctx.fillText(n.sym, -10, 5);
+            ctx.restore();
+          }
+
+          for (let i = rockets.length - 1; i >= 0; i--) {
+            const rk = rockets[i];
+            rk.trail.push({ x: rk.x, y: rk.y });
+            if (rk.trail.length > 34) rk.trail.shift();
+
+            rk.x += rk.vx * dt;
+            rk.y += rk.vy * dt;
+
+            if (Math.random() > 0.2) {
+              bursts.push({
+                x: rk.x,
+                y: rk.y,
+                vx: -rk.vx * 0.2 + (Math.random() - 0.5) * 2.6,
+                vy: -rk.vy * 0.2 + (Math.random() - 0.5) * 2.6,
+                life: 0.78,
+                color: rk.color,
+                sym: null,
+                r: 3.4
+              });
+            }
+
+            if (rk.trail.length > 1) {
+              const tailStart = rk.trail[0];
+              const grad = ctx.createLinearGradient(tailStart.x, tailStart.y, rk.x, rk.y);
+              grad.addColorStop(0, 'rgba(0, 210, 255, 0)');
+              grad.addColorStop(0.55, rk.color);
+              grad.addColorStop(1, '#ff5500');
+              ctx.strokeStyle = grad;
+              ctx.lineWidth = 6.5;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(tailStart.x, tailStart.y);
+              for (let t = 1; t < rk.trail.length; t++) {
+                ctx.lineTo(rk.trail[t].x, rk.trail[t].y);
+              }
+              ctx.stroke();
+            }
+
+            ctx.save();
+            ctx.translate(rk.x, rk.y);
+            ctx.rotate(Math.atan2(rk.vy, rk.vx));
+            ctx.fillStyle = '#090d16';
+            ctx.beginPath();
+            ctx.moveTo(18, 0);
+            ctx.lineTo(-10, -8);
+            ctx.lineTo(-5, 0);
+            ctx.lineTo(-10, 8);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = '#00d2ff';
+            ctx.beginPath();
+            ctx.arc(3, 0, 4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            if (rk.x > w + 180 || rk.y < -180) {
+              rockets.splice(i, 1);
+            }
+          }
+
+          for (let i = shockwaves.length - 1; i >= 0; i--) {
+            const sw = shockwaves[i];
+            sw.r += 5.5 * dt;
+            sw.alpha -= 0.022 * dt;
+            if (sw.alpha <= 0 || sw.r >= sw.maxR) {
+              shockwaves.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.strokeStyle = sw.color;
+            ctx.globalAlpha = Math.max(0, sw.alpha);
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          for (let i = bursts.length - 1; i >= 0; i--) {
+            const p = bursts[i];
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.vy += 0.11 * dt;
+            p.life -= 0.016 * dt;
+            if (p.life <= 0) {
+              bursts.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.fillStyle = p.color;
+            if (p.sym) {
+              ctx.font = '900 15px JetBrains Mono, monospace';
+              ctx.fillText(p.sym, p.x, p.y);
+            } else {
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+
+          requestAnimationFrame(render);
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      /* ----------------------------------------------------------------------
+         2. НАВІГАЦІЯ, ГОДИННИК, ПРОГРЕС СКРОЛУ, ПЕРЕМИКАЧ ФОНУ ТА 3D-НАХИЛ КАРТОК
+         ---------------------------------------------------------------------- */
+      function initChromeAndInteractions() {
+        const clock = document.getElementById('liveClock');
+        const tickClock = () => {
+          if (clock) clock.textContent = new Date().toTimeString().slice(0, 8);
+        };
+        tickClock();
+        setInterval(tickClock, 1000);
+
+        const modes = [
+          { id: 'rocket', label: '🎨 Фон: 🚀 Космос Ракета' },
+          { id: 'prism', label: '🎨 Фон: 🌈 Призма' },
+          { id: 'cyber', label: '🎨 Фон: ⚡ Кібер-сітка' }
+        ];
+        let modeIdx = 0;
+        const bgModeBtn = document.getElementById('bgModeBtn');
+        bgModeBtn?.addEventListener('click', () => {
+          modeIdx = (modeIdx + 1) % modes.length;
+          currentBgMode = modes[modeIdx].id;
+          document.body.setAttribute('data-bg-mode', currentBgMode);
+          bgModeBtn.textContent = modes[modeIdx].label;
+          if (currentBgMode === 'rocket') spawnRocketComet();
+          showToast(`✨ Режим фону: ${modes[modeIdx].label.replace('🎨 Фон: ', '')}`);
+        });
+
+        const bar = document.getElementById('scrollProgress');
+        window.addEventListener('scroll', () => {
+          if (!bar) return;
+          const top = window.scrollY || document.documentElement.scrollTop;
+          const max = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+          bar.style.width = max > 0 ? `${Math.min(100, (top / max) * 100).toFixed(1)}%` : '0%';
+        }, { passive: true });
+
+        const sections = document.querySelectorAll('section[id]');
+        const links = document.querySelectorAll('.nav-link');
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              links.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === `#${id}`));
+            }
+          });
+        }, { rootMargin: '-25% 0px -60% 0px' });
+        sections.forEach((s) => obs.observe(s));
+
+        const burger = document.getElementById('burgerBtn');
+        const drawer = document.getElementById('mobileDrawer');
+        burger?.addEventListener('click', () => {
+          const open = drawer.classList.toggle('open');
+          burger.setAttribute('aria-expanded', String(open));
+        });
+        drawer?.querySelectorAll('a').forEach((a) => {
+          a.addEventListener('click', () => {
+            drawer.classList.remove('open');
+            burger.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        document.getElementById('navFireworksBtn')?.addEventListener('click', () => {
+          triggerFireworks(window.innerWidth * 0.5, window.innerHeight * 0.3);
+          showToast('🚀 Феєрія Computer Science запущена!');
+        });
+        document.getElementById('heroFireworksBtn')?.addEventListener('click', () => {
+          triggerFireworks(window.innerWidth * 0.35, window.innerHeight * 0.35);
+          triggerFireworks(window.innerWidth * 0.65, window.innerHeight * 0.35);
+        });
+
+        document.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-copy]');
+          if (btn) copyText(btn.getAttribute('data-copy'));
+        });
+
+        document.querySelectorAll('.prism-card').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -4;
+            const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 4;
+            card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+          });
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         3. ДВА СИНТЕЗОВАНІ HTML5 <video> ПЛЕЄРИ (1280×720)
+         ---------------------------------------------------------------------- */
+      function initDualVideoPlayers() {
+        const v1 = document.getElementById('hero-video');
+        const c1 = document.getElementById('v1Canvas');
+        const ctx1 = c1.getContext('2d');
+        let v1Play = true, v1Scene = 0, v1Frame = 0, v1Sec = 0;
+        let v1AudioOn = false, v1AudioCtx = null, v1AudioTimer = null;
+
+        const v1Labels = [
+          '1. Як працюють алгоритми впорядкування',
+          '2. Як комп’ютер рахує у нулях та одиницях',
+          '3. Як повідомлення летять по Інтернету'
+        ];
+
+        function drawHeroFrame() {
+          const t = v1Frame * 0.04;
+          const grad = ctx1.createLinearGradient(0, 0, 1280, 720);
+          grad.addColorStop(0, '#0f172a');
+          grad.addColorStop(0.55, '#1e1b4b');
+          grad.addColorStop(1, '#1d4ed8');
+          ctx1.fillStyle = grad;
+          ctx1.fillRect(0, 0, 1280, 720);
+
+          if (v1Scene === 0) {
+            for (let i = 0; i < 14; i++) {
+              const val = Math.round(25 + Math.abs(Math.sin(t + i * 0.45)) * 75);
+              const bh = val * 3.8;
+              ctx1.fillStyle = i % 3 === 0 ? '#38bdf8' : i % 3 === 1 ? '#a78bfa' : '#34d399';
+              ctx1.beginPath();
+              ctx1.roundRect(145 + i * 72, 580 - bh, 48, bh, 11);
+              ctx1.fill();
+              ctx1.fillStyle = '#ffffff';
+              ctx1.font = '800 18px JetBrains Mono, monospace';
+              ctx1.textAlign = 'center';
+              ctx1.fillText(String(val), 169 + i * 72, 570 - bh);
+            }
+            ctx1.textAlign = 'left';
+          } else if (v1Scene === 1) {
+            const num = Math.floor(Math.abs(Math.sin(t * 0.55)) * 255);
+            const bits = num.toString(2).padStart(8, '0').split('');
+            bits.forEach((b, i) => {
+              const x = 195 + i * 112;
+              ctx1.fillStyle = b === '1' ? '#2563eb' : '#1e293b';
+              ctx1.strokeStyle = b === '1' ? '#34d399' : '#64748b';
+              ctx1.lineWidth = 3.5;
+              ctx1.beginPath();
+              ctx1.roundRect(x, 245, 90, 130, 18);
+              ctx1.fill();
+              ctx1.stroke();
+              ctx1.fillStyle = '#ffffff';
+              ctx1.font = '900 48px JetBrains Mono, monospace';
+              ctx1.textAlign = 'center';
+              ctx1.fillText(b, x + 45, 326);
+            });
+            ctx1.fillStyle = '#6ee7b7';
+            ctx1.font = '900 32px JetBrains Mono, monospace';
+            ctx1.fillText(`Звичайне число: ${num}`, 640, 465);
+            ctx1.textAlign = 'left';
+          } else {
+            const nodes = [
+              [220, 360, 'ТВІЙ ТЕЛЕФОН'],
+              [640, 200, 'WI-FI РОУТЕР'],
+              [640, 520, 'МЕРЕЖА'],
+              [1060, 360, 'САЙТ / СЕРВЕР']
+            ];
+            [[0,1],[0,2],[1,3],[2,3]].forEach(([a, b], idx) => {
+              ctx1.strokeStyle = '#38bdf8';
+              ctx1.lineWidth = 4;
+              ctx1.beginPath();
+              ctx1.moveTo(nodes[a][0], nodes[a][1]);
+              ctx1.lineTo(nodes[b][0], nodes[b][1]);
+              ctx1.stroke();
+              const p = (t * 0.65 + idx * 0.25) % 1;
+              ctx1.fillStyle = '#fbbf24';
+              ctx1.beginPath();
+              ctx1.arc(nodes[a][0] + (nodes[b][0] - nodes[a][0]) * p, nodes[a][1] + (nodes[b][1] - nodes[a][1]) * p, 12, 0, Math.PI * 2);
+              ctx1.fill();
+            });
+            nodes.forEach(([x, y, name]) => {
+              ctx1.fillStyle = '#0f172a';
+              ctx1.strokeStyle = '#34d399';
+              ctx1.lineWidth = 4;
+              ctx1.beginPath();
+              ctx1.arc(x, y, 68, 0, Math.PI * 2);
+              ctx1.fill();
+              ctx1.stroke();
+              ctx1.fillStyle = '#ffffff';
+              ctx1.font = '800 16px Inter, sans-serif';
+              ctx1.textAlign = 'center';
+              ctx1.fillText(name, x, y + 6);
+            });
+            ctx1.textAlign = 'left';
+          }
+
+          ctx1.fillStyle = 'rgba(15, 23, 42, 0.88)';
+          ctx1.fillRect(36, 28, 1208, 58);
+          ctx1.fillStyle = '#ffffff';
+          ctx1.font = '800 22px Inter, sans-serif';
+          ctx1.fillText(`CS FUNDAMENT • ${v1Labels[v1Scene]}`, 60, 64);
+        }
+
+        drawHeroFrame();
+        try { v1.poster = c1.toDataURL('image/png'); } catch (e) {}
+        if (typeof c1.captureStream === 'function') {
+          try {
+            v1.srcObject = c1.captureStream(30);
+            const p1 = v1.play();
+            if (p1 && typeof p1.then === 'function') {
+              p1.then(() => { v1.style.opacity = '1'; }).catch(() => { v1.style.opacity = '0'; });
+            }
+          } catch (e) {
+            v1.style.opacity = '0';
+          }
+        }
+
+        const anim1 = () => {
+          if (v1Play) { v1Frame++; drawHeroFrame(); }
+          requestAnimationFrame(anim1);
+        };
+        requestAnimationFrame(anim1);
+
+        document.querySelectorAll('#v1Tabs .scene-tab').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#v1Tabs .scene-tab').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            v1Scene = parseInt(btn.getAttribute('data-scene'), 10);
+            drawHeroFrame();
+          });
+        });
+
+        setInterval(() => {
+          if (!v1Play) return;
+          v1Sec = (v1Sec + 1) % 31;
+          document.getElementById('v1Time').textContent = `00:${String(v1Sec).padStart(2, '0')} / 00:30`;
+          document.getElementById('v1ProgressBar').style.width = `${(v1Sec / 30) * 100}%`;
+          if (v1Sec === 10 || v1Sec === 20) {
+            v1Scene = (v1Scene + 1) % 3;
+            document.querySelectorAll('#v1Tabs .scene-tab').forEach((b, i) => b.classList.toggle('active', i === v1Scene));
+          }
+        }, 1000);
+
+        const seekV1 = (clientX, rect) => {
+          const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+          v1Sec = Math.floor(ratio * 30);
+          v1Scene = Math.min(2, Math.floor(ratio * 3));
+          document.querySelectorAll('#v1Tabs .scene-tab').forEach((b, i) => b.classList.toggle('active', i === v1Scene));
+          document.getElementById('v1Time').textContent = `00:${String(v1Sec).padStart(2, '0')} / 00:30`;
+          document.getElementById('v1ProgressBar').style.width = `${ratio * 100}%`;
+          drawHeroFrame();
+        };
+
+        document.getElementById('v1Progress')?.addEventListener('click', (e) => {
+          seekV1(e.clientX, e.currentTarget.getBoundingClientRect());
+        });
+
+        document.getElementById('v1Progress')?.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches[0]) {
+            seekV1(e.touches[0].clientX, e.currentTarget.getBoundingClientRect());
+          }
+        }, { passive: true });
+
+        document.getElementById('v1ToggleBtn')?.addEventListener('click', (e) => {
+          v1Play = !v1Play;
+          if (v1Play) {
+            if (v1.srcObject) {
+              v1.play().then(() => { v1.style.opacity = '1'; }).catch(() => { v1.style.opacity = '0'; });
+            }
+            e.currentTarget.textContent = '⏸ Пауза';
+            document.getElementById('v1Status').textContent = '● ВІДТВОРЮЄТЬСЯ';
+          } else {
+            if (v1.srcObject) v1.pause();
+            e.currentTarget.textContent = '▶ Відтворити';
+            document.getElementById('v1Status').textContent = '❚❚ ПАУЗА';
+          }
+        });
+
+        document.getElementById('v1AudioBtn')?.addEventListener('click', (e) => {
+          if (!v1AudioOn) {
+            try {
+              const AC = window.AudioContext || window.webkitAudioContext;
+              v1AudioCtx = v1AudioCtx || new AC();
+              if (v1AudioCtx.state === 'suspended') v1AudioCtx.resume();
+              const notes = [330, 392, 493.88, 659.25];
+              let idx = 0;
+              v1AudioTimer = setInterval(() => {
+                if (!v1Play || !v1AudioCtx) return;
+                const osc = v1AudioCtx.createOscillator();
+                const g = v1AudioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.value = notes[idx % notes.length];
+                g.gain.setValueAtTime(0.025, v1AudioCtx.currentTime);
+                g.gain.exponentialRampToValueAtTime(0.0001, v1AudioCtx.currentTime + 0.35);
+                osc.connect(g);
+                g.connect(v1AudioCtx.destination);
+                osc.start();
+                osc.stop(v1AudioCtx.currentTime + 0.36);
+                idx++;
+              }, 520);
+              v1AudioOn = true;
+              e.currentTarget.textContent = '🔊 Звук: Увімк';
+            } catch (err) {}
+          } else {
+            clearInterval(v1AudioTimer);
+            v1AudioOn = false;
+            e.currentTarget.textContent = '🔇 Звук: Вимк';
+          }
+        });
+
+        // --- ВІДЕО №2 ---
+        const v2 = document.getElementById('v2Player');
+        const c2 = document.getElementById('v2Canvas');
+        const ctx2 = c2.getContext('2d');
+        let v2Play = true, v2Chapter = 0, v2Frame = 0, v2Sec = 0;
+        let v2AudioOn = false, v2AudioCtx = null, v2AudioTimer = null;
+
+        const chapters = [
+          {
+            title: '01. Як процесор виконує команди',
+            sub: '💬 <strong>Пояснення до кадру:</strong> Процесор бере команду з пам’яті, розшифровує її та виконує обчислення за мільярдну частку секунди.'
+          },
+          {
+            title: '02. Чому швидкий пошук кращий за перебір',
+            sub: '💬 <strong>Пояснення до кадру:</strong> Пошук діленням навпіл (зелена лінія) знаходить потрібне слово майже миттєво, тоді як перебір підряд (червона лінія) сильно сповільнюється.'
+          },
+          {
+            title: '03. Як навчаються нейронні мережі',
+            sub: '💬 <strong>Пояснення до кадру:</strong> Штучні нейрони передають сигнали по шарах, навчаються на прикладах і вчаться розпізнавати фото, голос та текст.'
+          }
+        ];
+
+        function drawDeepFrame() {
+          const t = v2Frame * 0.035;
+          const grad = ctx2.createLinearGradient(0, 0, 1280, 720);
+          grad.addColorStop(0, '#090d16');
+          grad.addColorStop(0.5, '#1e1b4b');
+          grad.addColorStop(1, '#064e3b');
+          ctx2.fillStyle = grad;
+          ctx2.fillRect(0, 0, 1280, 720);
+
+          if (v2Chapter === 0) {
+            const stages = [
+              { x: 130, name: '1. ПАМ’ЯТЬ (RAM)', desc: 'Беремо дію: 5 + 7', col: '#38bdf8' },
+              { x: 495, name: '2. РОЗШИФРОВКА', desc: 'Процесор розуміє: додати', col: '#a78bfa' },
+              { x: 860, name: '3. РЕЗУЛЬТАТ', desc: 'Відповідь = 12 (миттєво)', col: '#34d399' }
+            ];
+            stages.forEach((st, i) => {
+              const active = Math.floor(t) % 3 === i;
+              ctx2.fillStyle = active ? 'rgba(37, 99, 235, 0.45)' : 'rgba(15, 23, 42, 0.88)';
+              ctx2.strokeStyle = st.col;
+              ctx2.lineWidth = active ? 5 : 2.5;
+              ctx2.beginPath();
+              ctx2.roundRect(st.x, 225, 290, 230, 22);
+              ctx2.fill();
+              ctx2.stroke();
+              ctx2.fillStyle = '#ffffff';
+              ctx2.font = '900 22px Inter, sans-serif';
+              ctx2.fillText(st.name, st.x + 24, 305);
+              ctx2.fillStyle = st.col;
+              ctx2.font = '700 18px JetBrains Mono, monospace';
+              ctx2.fillText(st.desc, st.x + 24, 365);
+            });
+          } else if (v2Chapter === 1) {
+            ctx2.strokeStyle = '#475569';
+            ctx2.lineWidth = 3;
+            ctx2.beginPath(); ctx2.moveTo(160, 565); ctx2.lineTo(1120, 565); ctx2.stroke();
+            ctx2.beginPath(); ctx2.moveTo(160, 155); ctx2.lineTo(160, 565); ctx2.stroke();
+
+            ctx2.strokeStyle = '#34d399';
+            ctx2.lineWidth = 6;
+            ctx2.beginPath();
+            for (let x = 0; x <= 900; x += 15) {
+              const y = 550 - Math.log2(1 + x * 0.1) * 26;
+              if (x === 0) ctx2.moveTo(170 + x, y); else ctx2.lineTo(170 + x, y);
+            }
+            ctx2.stroke();
+
+            ctx2.strokeStyle = '#fb7185';
+            ctx2.lineWidth = 6;
+            ctx2.beginPath();
+            for (let x = 0; x <= 900; x += 15) {
+              const y = 550 - Math.pow(x / 900, 2) * 355;
+              if (x === 0) ctx2.moveTo(170 + x, y); else ctx2.lineTo(170 + x, y);
+            }
+            ctx2.stroke();
+
+            ctx2.fillStyle = '#34d399';
+            ctx2.font = '900 25px Inter, sans-serif';
+            ctx2.fillText('⚡ Пошук діленням навпіл (дуже швидко)', 480, 470);
+            ctx2.fillStyle = '#fb7185';
+            ctx2.fillText('🐢 Повільний перебір усіх варіантів', 320, 225);
+          } else {
+            const layers = [
+              [[280, 230], [280, 380], [280, 530]],
+              [[640, 190], [640, 320], [640, 450], [640, 580]],
+              [[1000, 290], [1000, 470]]
+            ];
+            for (let l = 0; l < layers.length - 1; l++) {
+              layers[l].forEach(([x1, y1], i) => {
+                layers[l + 1].forEach(([x2, y2], j) => {
+                  const pulse = (Math.sin(t * 2 + i + j) + 1) * 0.5;
+                  ctx2.strokeStyle = `rgba(56, 189, 248, ${0.2 + pulse * 0.6})`;
+                  ctx2.lineWidth = 2.5;
+                  ctx2.beginPath();
+                  ctx2.moveTo(x1, y1);
+                  ctx2.lineTo(x2, y2);
+                  ctx2.stroke();
+                });
+              });
+            }
+            layers.forEach((col, ci) => {
+              col.forEach(([x, y]) => {
+                ctx2.fillStyle = '#0f172a';
+                ctx2.strokeStyle = ci === 0 ? '#38bdf8' : ci === 1 ? '#a78bfa' : '#34d399';
+                ctx2.lineWidth = 4;
+                ctx2.beginPath();
+                ctx2.arc(x, y, 30, 0, Math.PI * 2);
+                ctx2.fill();
+                ctx2.stroke();
+              });
+            });
+          }
+
+          ctx2.fillStyle = 'rgba(15, 23, 42, 0.88)';
+          ctx2.fillRect(36, 28, 1208, 58);
+          ctx2.fillStyle = '#ffffff';
+          ctx2.font = '800 21px Inter, sans-serif';
+          ctx2.fillText(chapters[v2Chapter].title, 60, 64);
+        }
+
+        drawDeepFrame();
+        try { v2.poster = c2.toDataURL('image/png'); } catch (e) {}
+        if (typeof c2.captureStream === 'function') {
+          try {
+            v2.srcObject = c2.captureStream(30);
+            const p2 = v2.play();
+            if (p2 && typeof p2.then === 'function') {
+              p2.then(() => { v2.style.opacity = '1'; }).catch(() => { v2.style.opacity = '0'; });
+            }
+          } catch (e) {
+            v2.style.opacity = '0';
+          }
+        }
+
+        const anim2 = () => {
+          if (v2Play) { v2Frame++; drawDeepFrame(); }
+          requestAnimationFrame(anim2);
+        };
+        requestAnimationFrame(anim2);
+
+        const selectChapter = (idx) => {
+          v2Chapter = idx;
+          document.querySelectorAll('#v2Tabs .scene-tab').forEach((b, i) => b.classList.toggle('active', i === idx));
+          document.getElementById('v2Status').textContent = `● РОЗДІЛ ${idx + 1} З 3`;
+          document.getElementById('v2Subtitle').innerHTML = chapters[idx].sub;
+          drawDeepFrame();
+        };
+
+        document.querySelectorAll('#v2Tabs .scene-tab').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectChapter(parseInt(btn.getAttribute('data-chapter'), 10));
+          });
+        });
+
+        setInterval(() => {
+          if (!v2Play) return;
+          v2Sec = (v2Sec + 1) % 31;
+          document.getElementById('v2Time').textContent = `00:${String(v2Sec).padStart(2, '0')} / 00:30`;
+          document.getElementById('v2ProgressBar').style.width = `${(v2Sec / 30) * 100}%`;
+          if (v2Sec === 10) selectChapter(1);
+          if (v2Sec === 20) selectChapter(2);
+          if (v2Sec === 0) selectChapter(0);
+        }, 1000);
+
+        const seekV2 = (clientX, rect) => {
+          const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+          v2Sec = Math.floor(ratio * 30);
+          selectChapter(Math.min(2, Math.floor(ratio * 3)));
+          document.getElementById('v2Time').textContent = `00:${String(v2Sec).padStart(2, '0')} / 00:30`;
+          document.getElementById('v2ProgressBar').style.width = `${ratio * 100}%`;
+        };
+
+        document.getElementById('v2Progress')?.addEventListener('click', (e) => {
+          seekV2(e.clientX, e.currentTarget.getBoundingClientRect());
+        });
+
+        document.getElementById('v2Progress')?.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches[0]) {
+            seekV2(e.touches[0].clientX, e.currentTarget.getBoundingClientRect());
+          }
+        }, { passive: true });
+
+        document.getElementById('v2ToggleBtn')?.addEventListener('click', (e) => {
+          v2Play = !v2Play;
+          if (v2Play) {
+            if (v2.srcObject) {
+              v2.play().then(() => { v2.style.opacity = '1'; }).catch(() => { v2.style.opacity = '0'; });
+            }
+            e.currentTarget.textContent = '⏸ Пауза';
+          } else {
+            if (v2.srcObject) v2.pause();
+            e.currentTarget.textContent = '▶ Відтворити';
+          }
+        });
+
+        document.getElementById('v2AudioBtn')?.addEventListener('click', (e) => {
+          if (!v2AudioOn) {
+            try {
+              const AC = window.AudioContext || window.webkitAudioContext;
+              v2AudioCtx = v2AudioCtx || new AC();
+              if (v2AudioCtx.state === 'suspended') v2AudioCtx.resume();
+              const notes = [261.63, 329.63, 392.0, 523.25];
+              let idx = 0;
+              v2AudioTimer = setInterval(() => {
+                if (!v2Play || !v2AudioCtx) return;
+                const osc = v2AudioCtx.createOscillator();
+                const g = v2AudioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.value = notes[idx % notes.length];
+                g.gain.setValueAtTime(0.025, v2AudioCtx.currentTime);
+                g.gain.exponentialRampToValueAtTime(0.0001, v2AudioCtx.currentTime + 0.35);
+                osc.connect(g);
+                g.connect(v2AudioCtx.destination);
+                osc.start();
+                osc.stop(v2AudioCtx.currentTime + 0.36);
+                idx++;
+              }, 540);
+              v2AudioOn = true;
+              e.currentTarget.textContent = '🔊 Звук: Увімк';
+            } catch (err) {}
+          } else {
+            clearInterval(v2AudioTimer);
+            v2AudioOn = false;
+            e.currentTarget.textContent = '🔇 Звук: Вимк';
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         4. НАПРЯМИ COMPUTER SCIENCE (#directions)
+         ---------------------------------------------------------------------- */
+      function initDirections() {
+        const items = [
+          { cat: 'ai', icon: '🤖', bg: '#eff6ff', col: '#2563eb', title: 'Штучний інтелект (AI)', desc: 'Навчання програм розпізнавати обличчя, відповідати на запитання та допомагати людям.', tags: ['Python', 'Нейромережі', 'Чат-боти'] },
+          { cat: 'sec', icon: '🛡️', bg: '#ecfdf5', col: '#059669', title: 'Кібербезпека', desc: 'Захист паролів, банківських карток і сайтів від хакерів та вірусів.', tags: ['Шифрування', 'Захист акаунтів', 'Безпека'] },
+          { cat: 'dev', icon: '💻', bg: '#f5f3ff', col: '#7c3aed', title: 'Розробка сайтів і програм', desc: 'Створення вебсайтів, мобільних додатків і зручних сервісів для смартфонів та ПК.', tags: ['HTML / CSS', 'JavaScript', 'Додатки'] },
+          { cat: 'net', icon: '🌐', bg: '#eff6ff', col: '#0284c7', title: 'Мережі та хмарні сервіси', desc: 'Налаштування Wi-Fi, серверів та хмарних сховищ, щоб файли були доступні звідусіль.', tags: ['Інтернет', 'Сервери', 'Хмара'] },
+          { cat: 'data', icon: '📊', bg: '#fffbeb', col: '#d97706', title: 'Аналіз даних (Data Science)', desc: 'Пошук корисних підказок у великих таблицях, прогнозування погоди та трендів.', tags: ['Таблиці', 'Статистика', 'Графіки'] },
+          { cat: 'game', icon: '🎮', bg: '#fdf2f8', col: '#db2777', title: 'Розробка ігор та комп’ютерна графіка', desc: '3D-світи, анімація персонажів, реалістична фізика та спецефекти в реальному часі.', tags: ['3D-графіка', 'Фізика ігор', 'Анімація'] }
+        ];
+
+        const grid = document.getElementById('directionsGrid');
+        const render = (filter) => {
+          const list = filter === 'all' ? items : items.filter((x) => x.cat === filter);
+          grid.innerHTML = list.map((it) => `
+            <article class="item-card prism-card">
+              <div>
+                <div class="icon-box" style="background:${it.bg};color:${it.col};">${it.icon}</div>
+                <h3 style="font-size:1.15rem;font-weight:900;margin-bottom:0.45rem;">${it.title}</h3>
+                <p style="font-size:0.92rem;color:var(--text-body);">${it.desc}</p>
+              </div>
+              <div class="tags-line">${it.tags.map((t) => `<span class="tag-chip">${t}</span>`).join('')}</div>
+            </article>
+          `).join('');
+        };
+
+        document.querySelectorAll('#dirFilters .pill-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#dirFilters .pill-btn').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            render(btn.getAttribute('data-filter'));
+          });
+        });
+        render('all');
+      }
+
+      /* ----------------------------------------------------------------------
+         5. УСІ 8 ПРОСТИХ СИМУЛЯТОРІВ (#fundamentals)
+         ---------------------------------------------------------------------- */
+      function initFundamentals() {
+        // 1. Логіка Так / Ні
+        let a = 1, b = 0;
+        const gateSel = document.getElementById('gateSelect');
+        const evalGate = (x, y, op) => {
+          if (op === 'AND') return x & y;
+          if (op === 'OR') return x | y;
+          return x ^ y;
+        };
+        const renderDiscrete = () => {
+          const op = gateSel.value;
+          const res = evalGate(a, b, op);
+          document.getElementById('gateResult').textContent = res
+            ? '✅ ДОСТУП ДОЗВОЛЕНО (Результат = 1 / ТАК)'
+            : '❌ ДОСТУП ЗАБОРОНЕНО (Результат = 0 / НІ)';
+          const rows = [[0,0],[0,1],[1,0],[1,1]];
+          document.getElementById('truthTableWrap').innerHTML = `
+            <table class="data-table">
+              <thead><tr><th>Логін</th><th>Пароль</th><th>Підсумок</th></tr></thead>
+              <tbody>${rows.map(([x, y]) => {
+                const active = x === a && y === b;
+                const r = evalGate(x, y, op);
+                return `<tr style="${active ? 'background:#eff6ff;font-weight:900;' : ''}"><td>${x ? 'ТАК (1)' : 'НІ (0)'}</td><td>${y ? 'ТАК (1)' : 'НІ (0)'}</td><td>${r ? '✅ ТАК (1)' : '❌ НІ (0)'}</td></tr>`;
+              }).join('')}</tbody>
+            </table>
+          `;
+        };
+        document.getElementById('btnGateA')?.addEventListener('click', (e) => {
+          a = a ? 0 : 1;
+          e.currentTarget.textContent = `Логін вірний = ${a ? 'ТАК (1)' : 'НІ (0)'}`;
+          e.currentTarget.className = a ? 'btn btn-primary' : 'btn btn-secondary';
+          renderDiscrete();
+        });
+        document.getElementById('btnGateB')?.addEventListener('click', (e) => {
+          b = b ? 0 : 1;
+          e.currentTarget.textContent = `Пароль вірний = ${b ? 'ТАК (1)' : 'НІ (0)'}`;
+          e.currentTarget.className = b ? 'btn btn-primary' : 'btn btn-secondary';
+          renderDiscrete();
+        });
+        gateSel?.addEventListener('change', renderDiscrete);
+        renderDiscrete();
+
+        // 2. Стек і Черга (окремі наочні контейнери)
+        const stackItems = ['Задача_1', 'Задача_2', 'Задача_3'];
+        const queueItems = ['Задача_1', 'Задача_2', 'Задача_3'];
+        const renderDS = (msg = '') => {
+          const sBox = document.getElementById('stackVisualBox');
+          const qBox = document.getElementById('queueVisualBox');
+          if (sBox) {
+            sBox.innerHTML = stackItems.length
+              ? stackItems.map((it, idx) => {
+                  const isTop = idx === stackItems.length - 1;
+                  return `<div style="padding:0.35rem 0.6rem;border-radius:8px;background:${isTop ? '#7c3aed' : '#f5f3ff'};color:${isTop ? '#ffffff' : '#090d16'};border:1.5px solid #8b5cf6;font-family:var(--font-mono);font-size:0.76rem;font-weight:800;display:flex;justify-content:space-between;"><span>${it}</span><span>${isTop ? '← ВЕРХ' : ''}</span></div>`;
+                }).join('')
+              : '<span style="font-size:0.78rem;color:var(--text-muted);">Стек порожній</span>';
+          }
+          if (qBox) {
+            qBox.innerHTML = queueItems.length
+              ? queueItems.map((it, idx) => {
+                  const isFirst = idx === 0;
+                  return `<div style="padding:0.35rem 0.6rem;border-radius:8px;background:${isFirst ? '#059669' : '#ecfdf5'};color:${isFirst ? '#ffffff' : '#090d16'};border:1.5px solid #10b981;font-family:var(--font-mono);font-size:0.76rem;font-weight:800;display:flex;justify-content:space-between;"><span>${it}</span><span>${isFirst ? '← ПЕРШИЙ' : ''}</span></div>`;
+                }).join('')
+              : '<span style="font-size:0.78rem;color:var(--text-muted);">Черга порожня</span>';
+          }
+          if (msg) document.getElementById('dsLog').textContent = msg;
+        };
+        document.getElementById('dsPushBtn')?.addEventListener('click', () => {
+          if (stackItems.length >= 5 && queueItems.length >= 5) return renderDS('Максимум 5 елементів у списку.');
+          const v = document.getElementById('dsInput').value.trim() || `Задача_${Math.max(stackItems.length, queueItems.length) + 1}`;
+          if (stackItems.length < 5) stackItems.push(v);
+          if (queueItems.length < 5) queueItems.push(v);
+          renderDS(`➕ Додали "${v}" на верхівку Стеку та в кінець Черги.`);
+        });
+        document.getElementById('dsPopStackBtn')?.addEventListener('click', () => {
+          if (!stackItems.length) return renderDS('Стек порожній');
+          renderDS(`📚 Стек зняв верхній (останній) елемент: "${stackItems.pop()}"`);
+        });
+        document.getElementById('dsPopQueueBtn')?.addEventListener('click', () => {
+          if (!queueItems.length) return renderDS('Черга порожня');
+          renderDS(`🚶 Черга обслужила перший елемент: "${queueItems.shift()}"`);
+        });
+        renderDS('Порівняй: Стек бере останній доданий елемент, а Черга — найперший.');
+
+        // 3. Швидкість алгоритмів
+        const bigOSlider = document.getElementById('bigOSlider');
+        const renderBigO = () => {
+          const n = parseInt(bigOSlider.value, 10) || 100;
+          document.getElementById('bigONLabel').textContent = `${n} елементів`;
+          const fastSteps = Math.max(1, Math.round(Math.log2(n)));
+          const linearSteps = n;
+          const slowSteps = Math.round((n * n) / 10);
+          const maxOps = slowSteps;
+
+          const items = [
+            { label: '⚡ Навпіл (Бінарний)', ops: fastSteps, col: '#059669' },
+            { label: '🔍 Підряд (Лінійний)', ops: linearSteps, col: '#2563eb' },
+            { label: '🐢 Повільний перебір', ops: slowSteps, col: '#e11d48' }
+          ];
+          document.getElementById('bigOBars').innerHTML = items.map((it) => `
+            <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;font-weight:800;">
+              <span style="width:155px;">${it.label}</span>
+              <div style="flex:1;height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+                <div style="height:100%;width:${Math.max(4, Math.min(100, (it.ops / maxOps) * 100))}%;background:${it.col};"></div>
+              </div>
+              <span style="width:76px;text-align:right;font-family:var(--font-mono);color:${it.col};">${it.ops} крок.</span>
+            </div>
+          `).join('');
+
+          const svg = document.getElementById('bigOSvg');
+          if (!svg) return;
+          const padL = 34, padR = 16, padT = 16, padB = 24;
+          const plotW = 420 - padL - padR;
+          const plotH = 145 - padT - padB;
+          const yScale = Math.max(16, slowSteps);
+
+          const curves = [
+            { col: '#059669', fn: (v) => Math.max(1, Math.log2(Math.max(2, v))) },
+            { col: '#2563eb', fn: (v) => v },
+            { col: '#e11d48', fn: (v) => (v * v) / 10 }
+          ];
+
+          const gridSvg = `
+            <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1.5" />
+            <line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1.5" />
+            <text x="${padL - 4}" y="${padT + 4}" text-anchor="end" font-size="9" font-family="JetBrains Mono, monospace" fill="#475569">${yScale}</text>
+            <text x="${padL - 4}" y="${padT + plotH}" text-anchor="end" font-size="9" font-family="JetBrains Mono, monospace" fill="#475569">0</text>
+            <text x="${padL + plotW}" y="138" text-anchor="end" font-size="9" font-family="JetBrains Mono, monospace" fill="#2563eb" font-weight="bold">${n} елементів</text>
+          `;
+
+          const pathsSvg = curves.map((c) => {
+            const pts = [];
+            for (let i = 0; i <= 26; i++) {
+              const t = i / 26;
+              const curN = 1 + t * (n - 1);
+              const val = c.fn(curN);
+              const x = padL + t * plotW;
+              const y = padT + plotH - Math.min(plotH, (val / yScale) * plotH);
+              pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+            }
+            const endY = padT + plotH - Math.min(plotH, (c.fn(n) / yScale) * plotH);
+            return `
+              <polyline fill="none" stroke="${c.col}" stroke-width="2.8" stroke-linecap="round" points="${pts.join(' ')}" />
+              <circle cx="${(padL + plotW).toFixed(1)}" cy="${endY.toFixed(1)}" r="4.5" fill="${c.col}" stroke="#ffffff" stroke-width="1.5" />
+            `;
+          }).join('');
+
+          const legendSvg = `
+            <g font-size="9.5" font-family="Inter, sans-serif" font-weight="bold">
+              <text x="${padL + 8}" y="${padT + 12}" fill="#e11d48">● Повільний</text>
+              <text x="${padL + 95}" y="${padT + 12}" fill="#2563eb">● Підряд</text>
+              <text x="${padL + 162}" y="${padT + 12}" fill="#059669">● Навпіл (швидко)</text>
+            </g>
+          `;
+
+          svg.innerHTML = gridSvg + pathsSvg + legendSvg;
+        };
+        bigOSlider?.addEventListener('input', renderBigO);
+        bigOSlider?.addEventListener('change', renderBigO);
+        renderBigO();
+
+        // 4. Нулі та одиниці (8 біт)
+        const bits = [0, 0, 1, 0, 1, 0, 1, 0]; // 42
+        const weights = [128, 64, 32, 16, 8, 4, 2, 1];
+        const renderBits = () => {
+          const dec = bits.reduce((acc, v, i) => acc + v * weights[i], 0);
+          const activeSum = weights.filter((_, i) => bits[i] === 1).join(' + ') || '0';
+          document.getElementById('bitGrid').innerHTML = bits.map((v, i) => `
+            <button type="button" data-bi="${i}" style="flex:1;min-width:36px;padding:0.48rem 0.15rem;border-radius:10px;border:2px solid ${v ? '#2563eb' : '#94a3b8'};background:${v ? '#eff6ff' : '#ffffff'};cursor:pointer;">
+              <div style="font-family:var(--font-mono);font-size:1rem;font-weight:900;color:${v ? '#2563eb' : '#0f172a'};">${v}</div>
+              <div style="font-size:0.65rem;font-weight:800;color:var(--text-muted);">${weights[i]}</div>
+            </button>
+          `).join('');
+          document.getElementById('bitReadout').textContent = `Код: ${bits.join('')}  →  Сума (${activeSum}) = ${dec}`;
+          document.querySelectorAll('#bitGrid button').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const idx = parseInt(btn.getAttribute('data-bi'), 10);
+              bits[idx] = bits[idx] ? 0 : 1;
+              renderBits();
+            });
+          });
+        };
+        renderBits();
+
+        // 5. Операційні системи (черга процесора Round Robin із шкалою прогресу)
+        let procs = [
+          { name: '🌐 Браузер', total: 3, rem: 3, col: '#2563eb' },
+          { name: '🎵 Музика', total: 2, rem: 2, col: '#7c3aed' },
+          { name: '💬 Месенджер', total: 2, rem: 2, col: '#059669' }
+        ];
+        let rrIdx = 0;
+        let gantt = [];
+        let osAutoTimer = null;
+
+        const renderOS = () => {
+          document.getElementById('osProcsList').innerHTML = procs.map((p, idx) => {
+            const doneSteps = p.total - p.rem;
+            const pct = Math.round((doneSteps / p.total) * 100);
+            const isNext = p.rem > 0 && idx === rrIdx;
+            return `
+              <div style="background:#ffffff;padding:0.55rem 0.75rem;border-radius:10px;border:1.5px solid ${isNext ? p.col : '#cbd5e1'};font-size:0.82rem;font-weight:800;">
+                <div style="display:flex;justify-content:space-between;margin-bottom:0.32rem;">
+                  <span style="color:${p.col};">${p.name} ${isNext ? '⏳ (на черзі)' : ''}</span>
+                  <span>${p.rem === 0 ? 'Готово ✅' : `${doneSteps} / ${p.total} квантів`}</span>
+                </div>
+                <div style="height:7px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+                  <div style="height:100%;width:${pct}%;background:${p.col};transition:width 0.2s ease;"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          document.getElementById('osGantt').innerHTML = gantt.length
+            ? gantt.map((g, k) => `<span style="padding:0.24rem 0.55rem;border-radius:6px;background:${g.col};color:#ffffff;font-size:0.73rem;font-weight:800;">#${k + 1} ${g.tag}</span>`).join('')
+            : '<span style="font-size:0.79rem;color:var(--text-muted);">Натисни «Дати крок процесора» або «Авто-симуляція»</span>';
+        };
+
+        const stepOS = () => {
+          if (!procs.some((p) => p.rem > 0)) {
+            clearInterval(osAutoTimer);
+            osAutoTimer = null;
+            const autoBtn = document.getElementById('osAutoBtn');
+            if (autoBtn) autoBtn.textContent = '⚡ Авто-симуляція';
+            return false;
+          }
+          for (let k = 0; k < procs.length; k++) {
+            const idx = (rrIdx + k) % procs.length;
+            if (procs[idx].rem > 0) {
+              procs[idx].rem--;
+              gantt.push({ tag: procs[idx].name, col: procs[idx].col });
+              rrIdx = (idx + 1) % procs.length;
+              renderOS();
+              return true;
+            }
+          }
+          return false;
+        };
+
+        document.getElementById('osTickBtn')?.addEventListener('click', stepOS);
+
+        document.getElementById('osAutoBtn')?.addEventListener('click', (e) => {
+          if (osAutoTimer) {
+            clearInterval(osAutoTimer);
+            osAutoTimer = null;
+            e.currentTarget.textContent = '⚡ Авто-симуляція';
+          } else {
+            if (!procs.some((p) => p.rem > 0)) {
+              document.getElementById('osResetBtn')?.click();
+            }
+            e.currentTarget.textContent = '⏸ Зупинити';
+            osAutoTimer = setInterval(() => {
+              if (!stepOS()) {
+                clearInterval(osAutoTimer);
+                osAutoTimer = null;
+              }
+            }, 520);
+          }
+        });
+
+        document.getElementById('osResetBtn')?.addEventListener('click', () => {
+          clearInterval(osAutoTimer);
+          osAutoTimer = null;
+          const autoBtn = document.getElementById('osAutoBtn');
+          if (autoBtn) autoBtn.textContent = '⚡ Авто-симуляція';
+          procs = [
+            { name: '🌐 Браузер', total: 3, rem: 3, col: '#2563eb' },
+            { name: '🎵 Музика', total: 2, rem: 2, col: '#7c3aed' },
+            { name: '💬 Месенджер', total: 2, rem: 2, col: '#059669' }
+          ];
+          rrIdx = 0;
+          gantt = [];
+          renderOS();
+        });
+        renderOS();
+
+        // 6. Бази даних і SQL
+        const dbRows = [
+          { name: 'Безклейний Олексій', grp: '1КН-26б', score: 99 },
+          { name: 'Коваленко Олена', grp: '1КН-26б', score: 94 },
+          { name: 'Бондаренко Максим', grp: '1КН-26б', score: 87 },
+          { name: 'Мельник Софія', grp: '1КН-26б', score: 92 }
+        ];
+        let sqlMode = 'all';
+        const renderSQL = () => {
+          const q = (document.getElementById('sqlSearchInput')?.value || '').trim().toLowerCase();
+          let rows = [...dbRows];
+          if (sqlMode === 'top') rows = rows.filter((r) => r.score >= 92);
+          if (sqlMode === 'desc') rows.sort((x, y) => y.score - x.score);
+          if (q) rows = rows.filter((r) => r.name.toLowerCase().includes(q));
+          document.getElementById('sqlTableOutput').innerHTML = `
+            <table class="data-table">
+              <thead><tr><th>Студент</th><th>Група</th><th>Бал</th></tr></thead>
+              <tbody>${rows.length ? rows.map((r) => `<tr><td>${r.name}</td><td>${r.grp}</td><td><strong>${r.score}</strong></td></tr>`).join('') : '<tr><td colspan="3">Нікого не знайдено</td></tr>'}</tbody>
+            </table>
+          `;
+        };
+        document.querySelectorAll('.sql-preset').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.sql-preset').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            sqlMode = btn.getAttribute('data-sql');
+            renderSQL();
+          });
+        });
+        document.getElementById('sqlSearchInput')?.addEventListener('input', renderSQL);
+        renderSQL();
+
+        // 7. Перевірка правил пароля
+        const checkPasswordRules = () => {
+          const val = document.getElementById('passTestInput')?.value || '';
+          const rules = [
+            { ok: val.length >= 8, text: 'Мінімум 8 символів' },
+            { ok: /[A-ZА-ЯІЇЄ]/.test(val), text: 'Є хоча б одна велика літера' },
+            { ok: /\d/.test(val), text: 'Є хоча б одна цифра (0–9)' }
+          ];
+          document.getElementById('passRulesBox').innerHTML = rules.map((r) => `
+            <div style="padding:0.45rem 0.75rem;border-radius:9px;background:${r.ok ? '#ecfdf5' : '#ffe4e6'};color:${r.ok ? '#065f46' : '#881337'};border:1px solid ${r.ok ? '#6ee7b7' : '#fda4af'};">
+              ${r.ok ? '✅' : '❌'} ${r.text}
+            </div>
+          `).join('');
+        };
+        document.getElementById('passTestInput')?.addEventListener('input', checkPasswordRules);
+        checkPasswordRules();
+
+        // 8. IPv4-калькулятор підмереж
+        const ipInput = document.getElementById('ipAddressInput');
+        const cidrSelect = document.getElementById('cidrSelect');
+        const ipOutput = document.getElementById('ipCalcOutput');
+
+        const calculateIPv4 = () => {
+          if (!ipInput || !cidrSelect || !ipOutput) return;
+          const parts = ipInput.value.trim().split('.').map(Number);
+          const valid = parts.length === 4 && parts.every((n) => Number.isInteger(n) && n >= 0 && n <= 255);
+          if (!valid) {
+            ipOutput.innerHTML = '<span style="color:#e11d48;font-weight:900;">⚠️ Введіть коректну IPv4-адресу (4 числа від 0 до 255 через крапку, напр. 192.168.1.42)</span>';
+            return;
+          }
+
+          const prefix = parseInt(cidrSelect.value, 10) || 24;
+          const ipInt = ((parts[0] << 24) | (parts[1] << 16) | (parts[2] << 8) | parts[3]) >>> 0;
+          const maskInt = prefix === 0 ? 0 : (0xffffffff << (32 - prefix)) >>> 0;
+          const netInt = (ipInt & maskInt) >>> 0;
+          const bcastInt = (netInt | (~maskInt >>> 0)) >>> 0;
+
+          const toDotted = (num) => [
+            (num >>> 24) & 255,
+            (num >>> 16) & 255,
+            (num >>> 8) & 255,
+            num & 255
+          ].join('.');
+
+          const totalHosts = Math.max(0, Math.pow(2, 32 - prefix) - 2);
+          const firstHost = toDotted((netInt + 1) >>> 0);
+          const lastHost = toDotted((bcastInt - 1) >>> 0);
+
+          ipOutput.innerHTML = `
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:0.45rem;font-family:var(--font-mono);font-size:0.79rem;">
+              <div style="padding:0.45rem 0.6rem;background:#eff6ff;border-radius:8px;border:1px solid #bfdbfe;">
+                <div style="font-size:0.7rem;color:var(--text-muted);font-family:var(--font-sans);">Маска підмережі:</div>
+                <strong>${toDotted(maskInt)}</strong>
+              </div>
+              <div style="padding:0.45rem 0.6rem;background:#f5f3ff;border-radius:8px;border:1px solid #ddd6fe;">
+                <div style="font-size:0.7rem;color:var(--text-muted);font-family:var(--font-sans);">Адреса мережі:</div>
+                <strong>${toDotted(netInt)}/${prefix}</strong>
+              </div>
+              <div style="padding:0.45rem 0.6rem;background:#ecfdf5;border-radius:8px;border:1px solid #a7f3d0;">
+                <div style="font-size:0.7rem;color:var(--text-muted);font-family:var(--font-sans);">Доступні пристрої (${totalHosts}):</div>
+                <strong>${firstHost} — ${lastHost}</strong>
+              </div>
+              <div style="padding:0.45rem 0.6rem;background:#fffbeb;border-radius:8px;border:1px solid #fde68a;">
+                <div style="font-size:0.7rem;color:var(--text-muted);font-family:var(--font-sans);">Широкомовна (Broadcast):</div>
+                <strong>${toDotted(bcastInt)}</strong>
+              </div>
+            </div>
+          `;
+        };
+
+        ipInput?.addEventListener('input', calculateIPv4);
+        cidrSelect?.addEventListener('change', calculateIPv4);
+        calculateIPv4();
+      }
+
+      /* ----------------------------------------------------------------------
+         6. СОРТУВАННЯ БУЛЬБАШКОЮ З ВЛАСНИМИ ЧИСЛАМИ (#algorithms)
+         ---------------------------------------------------------------------- */
+      function initBubbleSort() {
+        let arr = [48, -12, 75, 19, 92, 5, 61, -3, 34, 84];
+        let i = 0, j = 0, comps = 0, swaps = 0, timer = null, running = false;
+
+        const highlightCode = (lineNum) => {
+          for (let k = 1; k <= 5; k++) {
+            document.getElementById(`cl-${k}`)?.classList.toggle('active', k === lineNum);
+          }
+        };
+
+        const renderBars = (a = -1, b = -1, swapped = false, done = false) => {
+          const box = document.getElementById('sortBarsBox');
+          const minVal = Math.min(...arr);
+          const maxVal = Math.max(...arr);
+          const span = Math.max(1, maxVal - minVal);
+          const sortedFrom = arr.length - i;
+
+          box.innerHTML = arr.map((v, idx) => {
+            let cls = 'sort-bar';
+            if (done || idx >= sortedFrom) cls += ' sorted';
+            else if (idx === a || idx === b) cls += swapped ? ' swapping' : ' comparing';
+            const hPx = Math.round(38 + ((v - minVal) / span) * 182);
+            return `<div class="${cls}" style="height:${hPx}px;">${v}</div>`;
+          }).join('');
+        };
+
+        const loadArray = (newArr, label) => {
+          clearInterval(timer);
+          running = false;
+          document.getElementById('sortStartBtn').textContent = '▶ Старт';
+          arr = [...newArr];
+          i = 0; j = 0; comps = 0; swaps = 0;
+          document.getElementById('sortCompCount').textContent = '0';
+          document.getElementById('sortSwapCount').textContent = '0';
+          document.getElementById('bubble-custom-input').value = arr.join(', ');
+          document.getElementById('sortExplain').innerHTML = `💬 ${label} Натисни <strong>«Старт»</strong> або <strong>«Крок»</strong>.`;
+          highlightCode(1);
+          renderBars(-1, -1, false, false);
+        };
+
+        const stepSort = () => {
+          const n = arr.length;
+          if (i >= n - 1) {
+            clearInterval(timer);
+            running = false;
+            document.getElementById('sortStartBtn').textContent = '▶ Старт';
+            document.getElementById('sortExplain').innerHTML = '🎉 <strong>Сортування завершено!</strong> Усі числа тепер стоять по порядку від меншого до більшого.';
+            highlightCode(5);
+            renderBars(-1, -1, false, true);
+            triggerFireworks(window.innerWidth * 0.5, window.innerHeight * 0.45);
+            return;
+          }
+
+          comps++;
+          const left = arr[j], right = arr[j + 1];
+          let swapped = false;
+
+          if (left > right) {
+            [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+            swaps++;
+            swapped = true;
+            highlightCode(4);
+            document.getElementById('sortExplain').innerHTML = `🔄 <strong>${left} &gt; ${right}</strong> — міняємо їх місцями!`;
+          } else {
+            highlightCode(3);
+            document.getElementById('sortExplain').innerHTML = `👀 <strong>${left} ≤ ${right}</strong> — уже стоять правильно, рухаємось далі.`;
+          }
+
+          document.getElementById('sortCompCount').textContent = String(comps);
+          document.getElementById('sortSwapCount').textContent = String(swaps);
+          renderBars(j, j + 1, swapped, false);
+
+          j++;
+          if (j >= n - i - 1) {
+            j = 0;
+            i++;
+          }
+        };
+
+        document.getElementById('bubbleApplyBtn')?.addEventListener('click', () => {
+          const raw = document.getElementById('bubble-custom-input').value;
+          const parsed = raw
+            .split(/[\s,;]+/)
+            .map((s) => s.trim())
+            .filter(Boolean)
+            .map(Number)
+            .filter((n) => Number.isFinite(n));
+
+          if (parsed.length < 2 || parsed.length > 16) {
+            showToast('⚠️ Введіть від 2 до 16 чисел через кому або пробіл!');
+            return;
+          }
+          loadArray(parsed, `Завантажено ваш набір із ${parsed.length} чисел.`);
+          showToast('✅ Ваші числа застосовано до сортування!');
+        });
+
+        document.getElementById('sortStartBtn')?.addEventListener('click', (e) => {
+          if (running) {
+            clearInterval(timer);
+            running = false;
+            e.currentTarget.textContent = '▶ Старт';
+          } else {
+            if (i >= arr.length - 1) loadArray(arr, 'Повторний запуск.');
+            running = true;
+            e.currentTarget.textContent = '⏸ Пауза';
+            const delay = parseInt(document.getElementById('sortSpeed').value, 10);
+            timer = setInterval(stepSort, delay);
+          }
+        });
+
+        document.getElementById('sortStepBtn')?.addEventListener('click', () => {
+          clearInterval(timer);
+          running = false;
+          document.getElementById('sortStartBtn').textContent = '▶ Старт';
+          stepSort();
+        });
+
+        document.getElementById('presetRandomBtn')?.addEventListener('click', () => {
+          const rnd = Array.from({ length: 10 }, () => Math.floor(Math.random() * 110) - 15);
+          loadArray(rnd, 'Згенеровано випадкові числа.');
+        });
+
+        document.getElementById('presetReverseBtn')?.addEventListener('click', () => {
+          loadArray([95, 82, 70, 58, 44, 31, 19, 8, -4, -15], 'Найдовший випадок: числа у зворотному порядку.');
+        });
+
+        document.getElementById('presetNearlyBtn')?.addEventListener('click', () => {
+          loadArray([10, 22, 18, 35, 47, 41, 63, 78, 72, 90], 'Майже відсортований список.');
+        });
+
+        loadArray(arr, 'Готово до роботи!');
+      }
+
+      /* ----------------------------------------------------------------------
+         7. ЛАБОРАТОРІЯ МАСИВІВ (#array-lab)
+         ---------------------------------------------------------------------- */
+      function initArrayLab() {
+        let data = [11, 24, 33, 42, 57, 68, 81, 95];
+
+        const render = (activeIdx = -1, found = false) => {
+          document.getElementById('arrayRow').innerHTML = data.map((v, idx) => `
+            <div class="arr-box ${idx === activeIdx ? (found ? 'found' : 'active') : ''}">
+              <div style="padding:0.55rem 0.2rem;font-family:var(--font-mono);font-weight:900;font-size:1rem;">${v}</div>
+              <div style="background:#eff6ff;font-family:var(--font-mono);font-size:0.72rem;font-weight:800;color:var(--text-muted);padding:0.15rem;">№${idx + 1}</div>
+            </div>
+          `).join('');
+        };
+
+        document.getElementById('arrAddBtn')?.addEventListener('click', () => {
+          if (data.length >= 12) return showToast('Максимум 12 чисел у списку');
+          const v = parseInt(document.getElementById('arrTargetInput').value, 10) || 10;
+          data.push(v);
+          render(data.length - 1, true);
+          document.getElementById('arrayMessage').innerHTML = `✅ Додано число <strong>${v}</strong> у кінець списку.`;
+        });
+
+        document.getElementById('arrPopBtn')?.addEventListener('click', () => {
+          if (!data.length) return;
+          const rem = data.pop();
+          render();
+          document.getElementById('arrayMessage').innerHTML = `🗑️ Видалено останнє число: <strong>${rem}</strong>.`;
+        });
+
+        document.getElementById('arrRandomBtn')?.addEventListener('click', () => {
+          data = Array.from({ length: 8 }, () => Math.floor(Math.random() * 88) + 10).sort((a, b) => a - b);
+          render();
+          document.getElementById('arrayMessage').innerHTML = '🎲 Згенеровано новий список по порядку.';
+        });
+
+        document.getElementById('arrLinearBtn')?.addEventListener('click', () => {
+          const target = parseInt(document.getElementById('arrTargetInput').value, 10);
+          let steps = 0, idx = -1;
+          for (let k = 0; k < data.length; k++) {
+            steps++;
+            if (data[k] === target) { idx = k; break; }
+          }
+          render(idx, idx !== -1);
+          document.getElementById('arrayMessage').innerHTML = idx !== -1
+            ? `🔍 <strong>Перебір підряд:</strong> знайдено <strong>${target}</strong> на позиції №${idx + 1} за <strong>${steps} крок(ів)</strong>.`
+            : `🔍 <strong>Перебір підряд:</strong> перевірено всі ${steps} чисел — числа ${target} немає.`;
+        });
+
+        document.getElementById('arrBinaryBtn')?.addEventListener('click', () => {
+          data.sort((a, b) => a - b);
+          const target = parseInt(document.getElementById('arrTargetInput').value, 10);
+          let l = 0, r = data.length - 1, steps = 0, idx = -1;
+          while (l <= r) {
+            steps++;
+            const m = Math.floor((l + r) / 2);
+            if (data[m] === target) { idx = m; break; }
+            else if (data[m] < target) l = m + 1;
+            else r = m - 1;
+          }
+          render(idx, idx !== -1);
+          document.getElementById('arrayMessage').innerHTML = idx !== -1
+            ? `⚡ <strong>Швидкий пошук навпіл:</strong> знайдено <strong>${target}</strong> на позиції №${idx + 1} всього за <strong>${steps} крок(ів)</strong>!`
+            : `⚡ <strong>Швидкий пошук навпіл:</strong> за ${steps} крок(ів) визначено, що числа ${target} немає.`;
+        });
+
+        render();
+      }
+
+      /* ----------------------------------------------------------------------
+         8. ПРОСТИЙ КВІЗ НА 8 ПИТАНЬ (#quiz)
+         ---------------------------------------------------------------------- */
+      function initQuiz() {
+        const questions = [
+          { q: '1. За допомогою яких двох цифр комп’ютер зберігає всю інформацію?', opts: ['0 і 1 (біти)', '1 і 2', '5 і 10', '8 і 9'], ok: 0, exp: 'Уся інформація всередині комп’ютера записується за допомогою нулів та одиниць.' },
+          { q: '2. Як працює Стек (Stack)?', opts: ['Як стопка тарілок: останню поклали — першою забрали', 'Як черга в магазин: хто перший — того першим обслужать', 'Випадковим чином', 'Тільки за алфавітом'], ok: 0, exp: 'У стеку першим забирається останній доданий елемент (як кнопка «Назад» у браузері).' },
+          { q: '3. Чому швидкий пошук діленням навпіл кращий за звичайний перебір?', opts: ['Бо на кожному кроці відкидає половину зайвих варіантів', 'Бо він працює без процесора', 'Бо він перевіряє лише перше число', 'Вони працюють однаково'], ok: 0, exp: 'Ділячи список навпіл, пошук знаходить потрібне число серед мільйона елементів усього за 20 кроків.' },
+          { q: '4. Коли правило «І» (AND) дозволяє вхід в акаунт?', opts: ['Коли вірний І логін, І пароль', 'Коли вірний тільки логін', 'Коли вірний тільки пароль', 'Коли обидва неправильні'], ok: 0, exp: 'Правило «І» вимагає, щоб обидві умови були істинними (1 і 1).' },
+          { q: '5. Як операційна система запускає одночасно браузер, музику і месенджер?', opts: ['Дає кожній програмі по черзі маленьку порцію часу процесора', 'Вимикає інтернет для інших програм', 'Працює тільки з однією програмою на день', 'Видаляє старі файли'], ok: 0, exp: 'Швидке перемикання між задачами по колу створює плавну одночасну роботу.' },
+          { q: '6. Для чого потрібні бази даних та мова SQL?', opts: ['Щоб зручно зберігати великі таблиці даних і швидко шукати потрібне', 'Для малювання 3D-ігор', 'Для заряджання батареї ноутбука', 'Для очищення екрана'], ok: 0, exp: 'Бази даних зберігають інформацію у таблицях, а SQL допомагає миттєво її фільтрувати.' },
+          { q: '7. Для чого потрібна маска підмережі (наприклад, /24) у мережах IPv4?', opts: ['Щоб розділити IP-адресу на номер мережі та номер конкретного пристрою', 'Щоб приховати пароль від Wi-Fi', 'Щоб прискорити роботу відеокарти', 'Щоб змінити мову сайту'], ok: 0, exp: 'Маска підмережі визначає, яка частина 32-бітної IPv4-адреси відповідає за мережу, а яка — за хости.' },
+          { q: '8. Що робить алгоритм сортування бульбашкою?', opts: ['Порівнює сусідні числа і міняє їх місцями, якщо вони не по порядку', 'Видаляє всі від’ємні числа', 'Множить усі числа на 2', 'Перемішує список випадково'], ok: 0, exp: 'Алгоритм крок за кроком порівнює пари сусідніх елементів, доки весь список не стане впорядкованим.' }
+        ];
+
+        let idx = 0, score = 0, locked = false;
+
+        const render = () => {
+          locked = false;
+          const item = questions[idx];
+          document.getElementById('quizStepText').textContent = `Питання ${idx + 1} з ${questions.length}`;
+          document.getElementById('quizScoreText').textContent = `Правильних: ${score} / ${questions.length}`;
+          document.getElementById('quizBar').style.width = `${((idx + 1) / questions.length) * 100}%`;
+          document.getElementById('quizQText').textContent = item.q;
+          document.getElementById('quizExplainBox').style.display = 'none';
+          document.getElementById('quizNextBtn').style.display = 'none';
+
+          const optsBox = document.getElementById('quizOpts');
+          optsBox.innerHTML = item.opts.map((o, i) => `
+            <button type="button" class="quiz-choice" data-i="${i}">
+              <span style="width:28px;height:28px;border-radius:8px;background:#eff6ff;color:var(--accent-blue);display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-weight:900;">${['A','B','C','D'][i]}</span>
+              <span>${o}</span>
+            </button>
+          `).join('');
+
+          optsBox.querySelectorAll('.quiz-choice').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              if (locked) return;
+              locked = true;
+              const chosen = parseInt(btn.getAttribute('data-i'), 10);
+              optsBox.querySelectorAll('.quiz-choice').forEach((b, bi) => {
+                b.disabled = true;
+                if (bi === item.ok) b.classList.add('correct');
+                if (bi === chosen && chosen !== item.ok) b.classList.add('wrong');
+              });
+              const ok = chosen === item.ok;
+              if (ok) score++;
+              document.getElementById('quizScoreText').textContent = `Правильних: ${score} / ${questions.length}`;
+
+              const exp = document.getElementById('quizExplainBox');
+              exp.style.display = 'block';
+              exp.style.background = ok ? '#ecfdf5' : '#ffe4e6';
+              exp.style.color = ok ? '#065f46' : '#881337';
+              exp.textContent = `${ok ? '✅ Правильно!' : '❌ Не зовсім.'} ${item.exp}`;
+
+              const next = document.getElementById('quizNextBtn');
+              next.style.display = 'inline-flex';
+              next.textContent = idx === questions.length - 1 ? 'Показати підсумок 🏆' : 'Наступне питання →';
+            });
+          });
+        };
+
+        document.getElementById('quizNextBtn')?.addEventListener('click', () => {
+          idx++;
+          if (idx < questions.length) render();
+          else {
+            document.getElementById('quizMain').style.display = 'none';
+            document.getElementById('quizEnd').style.display = 'block';
+            document.getElementById('quizFinalHead').textContent = `Ваш результат: ${score} з ${questions.length} балів!`;
+            document.getElementById('quizFinalText').textContent = score >= 6
+              ? 'Чудовий результат! Ви легко розібралися в основах комп’ютерних наук.'
+              : 'Гарний початок! Спробуйте тренажери вище та пройдіть квіз ще раз.';
+            triggerFireworks(window.innerWidth * 0.5, window.innerHeight * 0.4);
+          }
+        });
+
+        document.getElementById('quizAgainBtn')?.addEventListener('click', () => {
+          idx = 0; score = 0;
+          document.getElementById('quizMain').style.display = 'block';
+          document.getElementById('quizEnd').style.display = 'none';
+          render();
+        });
+
+        render();
+      }
+
+      /* ----------------------------------------------------------------------
+         9. ПСЕВДОТЕРМІНАЛ CS SHELL (#terminal)
+         ---------------------------------------------------------------------- */
+      function initTerminal() {
+        const log = document.getElementById('termLog');
+        const form = document.getElementById('termForm');
+        const input = document.getElementById('termInput');
+
+        const println = (txt, isCmd = false) => {
+          const div = document.createElement('div');
+          div.style.marginBottom = '0.45rem';
+          div.style.whiteSpace = 'pre-wrap';
+          if (isCmd) div.innerHTML = `<span style="color:#38bdf8;font-weight:800;">cs&gt;</span> ${txt.replace(/</g, '&lt;')}`;
+          else div.textContent = txt;
+          log.appendChild(div);
+          log.scrollTop = log.scrollHeight;
+        };
+
+        println('CS Shell готовий! Натисніть на будь-яку кнопку команди нижче (help, author, bin 42, sort, rocket).\n');
+
+        const exec = (raw) => {
+          println(raw, true);
+          const [cmd, arg] = raw.trim().split(/\s+/);
+          switch ((cmd || '').toLowerCase()) {
+            case 'help':
+              println('Прості команди:\n  help        — список усіх команд\n  author      — хто створив цей сайт\n  bin 42      — перевести число 42 у нулі та одиниці\n  sort        — відсортувати список чисел\n  rocket      — запустити ракету та феєрверк на фоні\n  clear       — очистити екран');
+              break;
+            case 'author':
+              println('Виконав: Олексій Безклейний • група 1КН-26б\nПошта: oleksijbezklejnij@gmail.com\nGitHub: https://github.com');
+              break;
+            case 'bin': {
+              const n = parseInt(arg, 10);
+              if (isNaN(n) || n < 0) println('Напиши, наприклад: bin 42');
+              else println(`Число ${n} мовою комп’ютера (0 і 1): ${n.toString(2)}`);
+              break;
+            }
+            case 'sort': {
+              const sample = [54, -8, 91, 17, 3, 66];
+              println(`Було:  [${sample.join(', ')}]\nСтало: [${[...sample].sort((a, b) => a - b).join(', ')}]`);
+              break;
+            }
+            case 'rocket':
+            case 'fireworks':
+              spawnRocketComet(window.innerWidth * 0.1, window.innerHeight * 0.75);
+              triggerFireworks(window.innerWidth * 0.5, window.innerHeight * 0.35);
+              println('🚀 Ракета та святковий феєрверк запущені!');
+              break;
+            case 'clear':
+              log.innerHTML = '';
+              break;
+            default:
+              println(`Невідома команда "${cmd}". Натисни "help".`);
+          }
+        };
+
+        form?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!input.value.trim()) return;
+          exec(input.value);
+          input.value = '';
+        });
+
+        document.querySelectorAll('.cmd-chip[data-cmd]').forEach((chip) => {
+          chip.addEventListener('click', () => exec(chip.getAttribute('data-cmd')));
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         10. ІНТЕРАКТИВНА ІСТОРІЯ ТА ДЖЕРЕЛА (#history, #sources)
+         ---------------------------------------------------------------------- */
+      function initHistoryAndSources() {
+        const eras = [
+          { year: '1843', title: 'Ада Лавлейс — перша програма в історії', text: 'Ада Лавлейс написала перший в історії алгоритм для механічної обчислювальної машини та зрозуміла, що комп’ютери зможуть працювати не лише з цифрами, а й з текстом та музикою.' },
+          { year: '1936', title: 'Алан Тюрінг — ідея сучасного комп’ютера', text: 'Алан Тюрінг описав просту уявну машину, яка довела: один універсальний комп’ютер може виконати будь-яку програму, якщо дати йому правильну інструкцію.' },
+          { year: '1945', title: 'Спільна пам’ять для програм і файлів', text: 'З’явився принцип будови комп’ютера, де програми й дані зберігаються в одній оперативній пам’яті — за цією схемою працюють усі сучасні ноутбуки й телефони.' },
+          { year: '1969–1983', title: 'Поява Інтернету', text: 'Вчені навчилися з’єднувати комп’ютери на відстані та передавати дані невеликими пакетами — так народився сучасний Інтернет.' },
+          { year: 'Сьогодні', title: 'Смартфони, хмари та штучний інтелект', text: 'Потужні процесори вмістилися у кишеню, а нейронні мережі допомагають перекладати мови, писати код і створювати зображення.' }
+        ];
+
+        const hTabs = document.getElementById('historyTabs');
+        const hCard = document.getElementById('historyCard');
+        const renderEra = (idx) => {
+          const e = eras[idx];
+          hCard.innerHTML = `
+            <span class="eyebrow" style="margin-bottom:0.6rem;">Рік: ${e.year}</span>
+            <h3 style="font-size:1.38rem;font-weight:900;margin-bottom:0.55rem;">${e.title}</h3>
+            <p style="font-size:0.98rem;color:var(--text-body);">${e.text}</p>
+          `;
+        };
+        hTabs.innerHTML = eras.map((e, i) => `<button type="button" class="pill-btn ${i === 0 ? 'active' : ''}" data-hi="${i}">${e.year}</button>`).join('');
+        hTabs.querySelectorAll('.pill-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            hTabs.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderEra(parseInt(btn.getAttribute('data-hi'), 10));
+          });
+        });
+        renderEra(0);
+
+        const sources = [
+          { cat: 'courses', badge: 'КУРС ДЛЯ ПОЧАТКІВЦІВ', title: 'Harvard CS50 — Вступ до комп’ютерних наук', desc: 'Найвідоміший у світі зрозумілий курс для новачків: пояснює алгоритми, пам’ять, створення сайтів і Python з нуля.', cite: 'Malan D. J. CS50: Introduction to Computer Science. Harvard University.' },
+          { cat: 'courses', badge: 'ІНТЕРАКТИВНА ПЛАТФОРМА', title: 'Prometheus / EdEra — Основи програмування', desc: 'Українські безкоштовні онлайн-курси з базових алгоритмів, вебтехнологій та логіки програмування.', cite: 'Освітні курси з основ програмування та комп’ютерних наук (Prometheus / EdEra).' },
+          { cat: 'books', badge: 'КНИГА З КАРТИНКАМИ', title: 'Адітья Бхаргава — «Грокаємо алгоритми»', desc: 'Ілюстрований посібник, де бінарний пошук, сортування та графи пояснюються на простих життєвих прикладах.', cite: 'Bhargava A. Y. Grokking Algorithms: An Illustrated Guide for Programmers.' },
+          { cat: 'books', badge: 'КНИГА ДЛЯ СТАРТУ', title: 'Чарльз Петцольд — «Код: таємна мова інформатики»', desc: 'Захоплива книга про те, як зі звичайних ліхтариків і перемикачів народжується сучасний комп’ютер.', cite: 'Petzold C. Code: The Hidden Language of Computer Hardware and Software.' },
+          { cat: 'standards', badge: 'ДОВІДНИК ВЕБРОЗРОБНИКА', title: 'MDN Web Docs — Довідник HTML, CSS та JavaScript', desc: 'Головна безкоштовна енциклопедія для створення сучасних вебсайтів із живими прикладами коду.', cite: 'MDN Web Docs — Mozilla Developer Network (HTML, CSS, JavaScript).' },
+          { cat: 'standards', badge: 'ДОВІДНИК SQL', title: 'PostgreSQL / SQLite Documentation — Основи баз даних', desc: 'Проста документація з прикладами створення таблиць та пошуку даних командами SELECT.', cite: 'SQLite & PostgreSQL Official Documentation — SQL Basics.' }
+        ];
+
+        const sGrid = document.getElementById('sourcesList');
+        const renderSources = (filter) => {
+          const list = filter === 'all' ? sources : sources.filter((s) => s.cat === filter);
+          sGrid.innerHTML = list.map((s) => `
+            <article class="item-card prism-card">
+              <div>
+                <span class="tag-chip" style="margin-bottom:0.65rem;display:inline-block;">${s.badge}</span>
+                <h3 style="font-size:1.08rem;font-weight:900;margin-bottom:0.45rem;">${s.title}</h3>
+                <p style="font-size:0.9rem;color:var(--text-body);">${s.desc}</p>
+              </div>
+              <button type="button" class="btn btn-secondary" data-copy="${s.cite}" style="width:100%;padding:0.5rem;font-size:0.82rem;">📋 Копіювати опис джерела</button>
+            </article>
+          `).join('');
+        };
+
+        document.querySelectorAll('#sourceFilters .pill-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#sourceFilters .pill-btn').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderSources(btn.getAttribute('data-sfilter'));
+          });
+        });
+        renderSources('all');
+      }
+
+      /* ----------------------------------------------------------------------
+         ІНІЦІАЛІЗАЦІЯ ВСІХ МОДУЛІВ
+         ---------------------------------------------------------------------- */
+      window.addEventListener('DOMContentLoaded', () => {
+        initSpectacleCanvas();
+        initChromeAndInteractions();
+        initDualVideoPlayers();
+        initDirections();
+        initFundamentals();
+        initBubbleSort();
+        initArrayLab();
+        initQuiz();
+        initTerminal();
+        initHistoryAndSources();
+      });
+    })();
+  </script>
+</body>
+</html>
